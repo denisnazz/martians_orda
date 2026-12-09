@@ -3,12 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ОРДА: Земли Раздора — Оптимальная Тактика и ROI-Бюджет (Сезон 1)</title>
+    <title>ОРДА: Земли Раздора — ROI-Снайпер и Ликвидный Кэш (Сезон 1)</title>
     <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-dark: #0f0d0c;
             --bg-card: #181412;
+            --bg-panel: #120f0e;
             --border-gold: #4a3b2c;
             --accent-gold: #e5b869;
             --accent-red: #b92b27;
@@ -17,11 +18,7 @@
             --text-muted: #9e9384;
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
             background-color: var(--bg-dark);
@@ -29,353 +26,387 @@
             color: var(--text-main);
             font-family: 'Inter', sans-serif;
             line-height: 1.45;
-            padding: 20px;
+            padding: 18px;
+            padding-bottom: 70px;
         }
 
-        .container {
-            max-width: 1240px;
-            margin: 0 auto;
+        .container { max-width: 1240px; margin: 0 auto; }
+
+        /* TOP STICKY BAR */
+        .top-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            background: rgba(18, 15, 14, 0.94);
+            border: 1px solid var(--border-gold);
+            border-radius: 10px;
+            padding: 10px 16px;
+            margin-bottom: 16px;
+            position: sticky;
+            top: 10px;
+            z-index: 50;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.65);
         }
 
-        /* HEADER */
+        .utc-clock { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 0.84rem; }
+        .utc-pill {
+            background: rgba(229, 184, 105, 0.14);
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-gold);
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-family: 'Russo One', sans-serif;
+            font-size: 0.8rem;
+        }
+        .utc-pill.warn { background: rgba(185, 43, 39, 0.25); border-color: #ff6b6b; color: #ff8a80; }
+        .utc-pill.ok { background: rgba(56, 142, 60, 0.22); border-color: #66bb6a; color: #a5d6a7; }
+
+        .btn {
+            cursor: pointer;
+            border: 1px solid var(--accent-gold);
+            background: rgba(229, 184, 105, 0.14);
+            color: var(--accent-gold);
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 0.84rem;
+            padding: 8px 14px;
+            border-radius: 7px;
+            transition: all 0.18s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn:hover { background: var(--accent-gold); color: #120f0e; }
+        .btn-primary {
+            background: linear-gradient(135deg, #b92b27 0%, #8e1e1b 100%);
+            border-color: #e5b869;
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(185, 43, 39, 0.45);
+        }
+        .btn-primary:hover { background: linear-gradient(135deg, #d3342f 0%, #a52420 100%); color: #fff; }
+        .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
+
+        /* HERO */
         .hero {
             text-align: center;
-            padding: 30px 20px;
+            padding: 24px 20px;
             background: linear-gradient(180deg, rgba(185,43,39,0.22) 0%, rgba(24,20,18,0.95) 100%);
             border: 2px solid var(--border-gold);
             border-radius: 12px;
-            margin-bottom: 25px;
+            margin-bottom: 20px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.7);
         }
-
         .hero h1 {
             font-family: 'Russo One', sans-serif;
-            font-size: 2.4rem;
+            font-size: 2.15rem;
             color: var(--accent-gold);
             text-transform: uppercase;
-            letter-spacing: 2px;
+            letter-spacing: 1.5px;
             margin-bottom: 6px;
         }
-
         .hero .subtitle {
             display: inline-block;
             background: var(--accent-red);
             color: #fff;
             font-weight: 700;
-            padding: 4px 14px;
+            padding: 4px 12px;
             border-radius: 4px;
             text-transform: uppercase;
-            font-size: 0.8rem;
-            margin-bottom: 20px;
+            font-size: 0.76rem;
+            margin-bottom: 14px;
         }
 
         .stats-bar {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 12px;
-            max-width: 1000px;
-            margin: 0 auto;
+            grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+            gap: 10px;
+            max-width: 1060px;
+            margin: 14px auto 0;
         }
+        .stat-box { background: rgba(15, 13, 12, 0.85); border: 1px solid var(--border-gold); padding: 10px; border-radius: 8px; }
+        .stat-box .num { font-family: 'Russo One', sans-serif; font-size: 1.35rem; color: var(--accent-gold); }
+        .stat-box .label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; }
 
-        .stat-box {
-            background: rgba(15, 13, 12, 0.8);
-            border: 1px solid var(--border-gold);
-            padding: 12px;
-            border-radius: 8px;
-        }
-
-        .stat-box .num {
-            font-family: 'Russo One', sans-serif;
-            font-size: 1.5rem;
-            color: var(--accent-gold);
-        }
-
-        .stat-box .label {
-            font-size: 0.72rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-        }
-
-        /* RESOURCE CHIPS WITH SVG ICONS */
+        /* RESOURCE CHIPS */
         .res-chip {
             display: inline-flex;
             align-items: center;
             gap: 5px;
-            background: rgba(0, 0, 0, 0.45);
+            background: rgba(0, 0, 0, 0.48);
             border: 1px solid rgba(229, 184, 105, 0.28);
             padding: 2px 8px 2px 6px;
             border-radius: 6px;
             font-weight: 700;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             color: #fff;
             margin: 2px 3px 2px 0;
             white-space: nowrap;
             vertical-align: middle;
         }
+        .res-chip svg { width: 15px; height: 15px; flex-shrink: 0; }
 
-        .res-chip svg {
-            width: 15px;
-            height: 15px;
-            flex-shrink: 0;
-            filter: drop-shadow(0 1px 2px rgba(0,0,0,0.8));
-        }
-
-        .res-legend {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            align-items: center;
-            background: rgba(0,0,0,0.35);
-            border: 1px solid var(--border-gold);
-            padding: 8px 14px;
-            border-radius: 8px;
-            margin-bottom: 16px;
-            font-size: 0.8rem;
-            color: var(--text-muted);
-        }
-
-        /* SECTION HEADERS */
-        .section-title {
-            font-family: 'Russo One', sans-serif;
-            font-size: 1.45rem;
-            color: var(--accent-gold);
-            text-transform: uppercase;
-            margin: 35px 0 15px;
-            padding-bottom: 8px;
-            border-bottom: 2px solid var(--border-gold);
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .section-title span.step {
-            background: var(--accent-red);
-            color: #fff;
-            font-size: 0.9rem;
-            padding: 4px 10px;
-            border-radius: 6px;
-        }
-
-        /* GRIDS & CARDS */
-        .grid-2 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
-            gap: 20px;
-        }
-
-        .grid-3 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 18px;
-        }
-
-        .card {
+        /* SWITCHERS */
+        .mode-switcher { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; margin-bottom: 16px; }
+        .mode-btn {
             background: var(--bg-card);
             border: 1px solid var(--border-gold);
-            border-radius: 10px;
-            padding: 20px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+            border-radius: 8px;
+            padding: 10px 12px;
+            text-align: left;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: all 0.16s ease;
         }
+        .mode-btn strong { display: block; color: var(--text-main); font-size: 0.9rem; margin-bottom: 2px; }
+        .mode-btn small { font-size: 0.75rem; }
+        .mode-btn.active {
+            border-color: var(--accent-gold);
+            background: linear-gradient(180deg, rgba(229, 184, 105, 0.16) 0%, rgba(24, 20, 18, 0.95) 100%);
+            box-shadow: 0 0 0 1px var(--accent-gold);
+        }
+        .mode-btn.active strong { color: var(--accent-gold); }
+        .mode-panel { display: none; }
+        .mode-panel.active { display: block; }
 
+        /* REFERENCE TABS */
+        .ref-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 14px; border-bottom: 2px solid var(--border-gold); padding-bottom: 10px; }
+        .ref-tab {
+            background: transparent;
+            border: 1px solid var(--border-gold);
+            color: var(--text-muted);
+            font-family: 'Russo One', sans-serif;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .ref-tab.active { background: var(--accent-red); border-color: var(--accent-gold); color: #fff; }
+        .ref-panel { display: none; }
+        .ref-panel.active { display: block; }
+
+        /* GRIDS & CARDS */
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 18px; }
+        .card { background: var(--bg-card); border: 1px solid var(--border-gold); border-radius: 10px; padding: 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.4); }
         .card h3 {
             font-family: 'Russo One', sans-serif;
             color: #fff;
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             margin-bottom: 12px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
+            flex-wrap: wrap;
+            gap: 8px;
         }
 
         .badge {
             font-family: 'Inter', sans-serif;
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             padding: 3px 8px;
             border-radius: 4px;
             font-weight: 700;
             text-transform: uppercase;
             white-space: nowrap;
         }
-
         .badge-red { background: rgba(185, 43, 39, 0.25); color: #ff6b6b; border: 1px solid #b92b27; }
         .badge-gold { background: rgba(229, 184, 105, 0.15); color: var(--accent-gold); border: 1px solid var(--accent-gold); }
         .badge-green { background: rgba(56, 142, 60, 0.25); color: #81c784; border: 1px solid #388e3c; }
         .badge-gray { background: rgba(158, 147, 132, 0.15); color: #b0a699; border: 1px solid #6e6559; }
 
         /* TABLES */
-        .data-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.84rem;
-        }
-
+        .data-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
         .data-table th {
             text-align: left;
-            padding: 8px 10px;
+            padding: 8px 9px;
             background: rgba(229, 184, 105, 0.12);
             color: var(--accent-gold);
             border-bottom: 1px solid var(--border-gold);
             font-weight: 700;
         }
+        .data-table td { padding: 8px 9px; border-bottom: 1px solid rgba(74, 59, 44, 0.4); vertical-align: middle; }
+        .data-table tr.liquid-row td { background: rgba(56, 142, 60, 0.14); }
+        .data-table tr.priority-row td { background: rgba(229, 184, 105, 0.06); }
+        .data-table tr.skip-row td { opacity: 0.72; background: rgba(185, 43, 39, 0.06); }
 
-        .data-table td {
-            padding: 8px 10px;
-            border-bottom: 1px solid rgba(74, 59, 44, 0.4);
-            vertical-align: middle;
-        }
-
-        .data-table tr.priority-row td {
-            background: rgba(56, 142, 60, 0.1);
-        }
-
-        .data-table tr.skip-row td {
-            opacity: 0.7;
-            background: rgba(185, 43, 39, 0.06);
-        }
-
-        /* PHASE CLOCK BAR (160PX HEIGHT) */
-        .phase-bar {
-            display: flex;
-            height: 160px;
-            border-radius: 8px;
-            overflow: hidden;
-            border: 2px solid var(--border-gold);
-            margin: 12px 0;
-        }
-
-        .phase-seg {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 14px 16px;
-        }
-
-        .phase-seg .seg-time {
-            font-family: 'Russo One', sans-serif;
-            font-size: 1.05rem;
-            margin-bottom: 6px;
-        }
-
-        .phase-seg .seg-desc {
-            font-size: 0.83rem;
-            line-height: 1.35;
-        }
-
-        .seg-orders {
-            width: 45%;
-            background: rgba(56, 142, 60, 0.22);
-            color: #c8e6c9;
-        }
-
-        .seg-boost {
-            width: 30%;
-            background: rgba(229, 184, 105, 0.22);
-            color: #ffecb3;
-            border-left: 2px dashed var(--accent-gold);
-        }
-
-        .seg-lock {
-            width: 25%;
-            background: rgba(185, 43, 39, 0.35);
-            color: #ffcdd2;
-            border-left: 2px solid var(--accent-red);
-        }
+        /* PHASE BAR */
+        .phase-bar { display: flex; min-height: 135px; border-radius: 8px; overflow: hidden; border: 2px solid var(--border-gold); margin: 12px 0; }
+        .phase-seg { display: flex; flex-direction: column; justify-content: center; padding: 12px 14px; }
+        .phase-seg .seg-time { font-family: 'Russo One', sans-serif; font-size: 0.96rem; margin-bottom: 5px; }
+        .phase-seg .seg-desc { font-size: 0.81rem; line-height: 1.35; }
+        .seg-orders { width: 45%; background: rgba(56, 142, 60, 0.22); color: #c8e6c9; }
+        .seg-boost { width: 30%; background: rgba(229, 184, 105, 0.22); color: #ffecb3; border-left: 2px dashed var(--accent-gold); }
+        .seg-lock { width: 25%; background: rgba(185, 43, 39, 0.35); color: #ffcdd2; border-left: 2px solid var(--accent-red); }
 
         /* CALLOUTS & LISTS */
-        .callout {
-            background: rgba(229, 184, 105, 0.08);
-            border-left: 4px solid var(--accent-gold);
-            padding: 11px 14px;
-            margin-top: 12px;
-            border-radius: 0 6px 6px 0;
-            font-size: 0.86rem;
-        }
+        .callout { background: rgba(229, 184, 105, 0.08); border-left: 4px solid var(--accent-gold); padding: 10px 13px; margin-top: 10px; border-radius: 0 6px 6px 0; font-size: 0.84rem; }
+        .callout.green { background: rgba(56, 142, 60, 0.14); border-left-color: var(--accent-green); }
+        .callout.danger { background: rgba(185, 43, 39, 0.14); border-left-color: var(--accent-red); }
 
-        .callout.green {
-            background: rgba(56, 142, 60, 0.14);
-            border-left-color: var(--accent-green);
-        }
-
-        .callout.danger {
-            background: rgba(185, 43, 39, 0.14);
-            border-left-color: var(--accent-red);
-        }
-
-        ul.styled-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 7px;
-        }
-
-        ul.styled-list li {
-            position: relative;
-            padding-left: 16px;
-            font-size: 0.88rem;
-            color: #d6cfc5;
-        }
-
-        ul.styled-list li::before {
-            content: "◆";
-            position: absolute;
-            left: 0;
-            color: var(--accent-gold);
-            font-size: 0.75rem;
-        }
+        ul.styled-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+        ul.styled-list li { position: relative; padding-left: 16px; font-size: 0.86rem; color: #d6cfc5; }
+        ul.styled-list li::before { content: "◆"; position: absolute; left: 0; color: var(--accent-gold); font-size: 0.72rem; }
 
         strong { color: var(--accent-gold); }
+        .usd { color: #81c784; font-weight: 700; }
+        .nom { color: #b0a699; font-weight: 600; }
+
+        /* CHECKLIST */
+        .checklist { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+        .chk-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            background: rgba(0,0,0,0.28);
+            padding: 7px 10px;
+            border-radius: 6px;
+            font-size: 0.83rem;
+            cursor: pointer;
+            border: 1px solid rgba(74, 59, 44, 0.4);
+        }
+        .chk-item input { margin-top: 3px; accent-color: var(--accent-gold); }
+        .chk-item.done { opacity: 0.55; text-decoration: line-through; }
+
+        /* MODAL ADVISOR */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 4, 4, 0.85);
+            z-index: 200;
+            padding: 18px;
+            overflow-y: auto;
+            backdrop-filter: blur(4px);
+        }
+        .modal-backdrop.open { display: flex; justify-content: center; align-items: flex-start; }
+        .modal {
+            width: 100%;
+            max-width: 1060px;
+            background: var(--bg-card);
+            border: 2px solid var(--accent-gold);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 10px auto 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.9);
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid var(--border-gold);
+            padding-bottom: 12px;
+            margin-bottom: 14px;
+        }
+        .modal-header h2 { font-family: 'Russo One', sans-serif; color: var(--accent-gold); font-size: 1.25rem; }
+
+        .adv-tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+        .adv-tab {
+            padding: 7px 14px;
+            border-radius: 6px;
+            border: 1px solid var(--border-gold);
+            background: var(--bg-panel);
+            color: var(--text-muted);
+            font-weight: 700;
+            font-size: 0.82rem;
+            cursor: pointer;
+        }
+        .adv-tab.active { background: var(--accent-gold); color: #120f0e; border-color: var(--accent-gold); }
+        .adv-section { display: none; }
+        .adv-section.active { display: block; }
+
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-bottom: 12px; }
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            background: var(--bg-panel);
+            border: 1px solid rgba(74, 59, 44, 0.6);
+            padding: 8px 10px;
+            border-radius: 7px;
+        }
+        .field label { font-size: 0.73rem; color: var(--text-muted); font-weight: 600; }
+        .field input, .field select {
+            background: #1d1815;
+            border: 1px solid var(--border-gold);
+            color: #fff;
+            padding: 6px 8px;
+            border-radius: 5px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            width: 100%;
+        }
+        .field input:disabled { opacity: 0.65; background: #14110f; color: var(--accent-gold); }
+
+        .ability-pills { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; margin-bottom: 12px; }
+        .ab-pill {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-gold);
+            border-radius: 7px;
+            padding: 8px;
+            font-size: 0.8rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+        }
+        .ab-pill select { background: #1d1815; border: 1px solid var(--border-gold); color: var(--accent-gold); padding: 3px 6px; border-radius: 4px; font-weight: 700; }
+
+        .result-box { background: #120f0e; border: 1px solid var(--accent-gold); border-radius: 9px; padding: 14px; margin-top: 12px; }
+        .result-box h4 { font-family: 'Russo One', sans-serif; color: var(--accent-gold); font-size: 0.95rem; margin-bottom: 8px; text-transform: uppercase; }
+        .verdict-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+        .verdict-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(74,59,44,0.7); border-radius: 7px; padding: 10px; font-size: 0.82rem; }
 
         @media (max-width: 900px) {
-    body { padding: 10px; }
-    .grid-2, .grid-3 { grid-template-columns: 100%; }
-    .card { padding: 14px 10px; overflow-x: auto; width: 100%; }
-    .phase-bar { flex-direction: column; height: auto; }
-    .phase-seg { width: 100% !important; border-left: none !important; border-bottom: 1px solid var(--border-gold); padding: 15px; }
-    .data-table { width: 100% !important; table-layout: auto; font-size: 0.78rem; }
-    .data-table th, .data-table td { padding: 6px 5px; word-break: break-word; }
-    .badge, .res-chip { white-space: normal; font-size: 0.72rem; }
-}
+            body { padding: 10px; }
+            .grid-2 { grid-template-columns: 100%; }
+            .card { padding: 14px 10px; overflow-x: auto; width: 100%; }
+            .phase-bar { flex-direction: column; height: auto; }
+            .phase-seg { width: 100% !important; border-left: none !important; border-bottom: 1px solid var(--border-gold); padding: 12px; }
+            .data-table { width: 100% !important; font-size: 0.77rem; }
+            .data-table th, .data-table td { padding: 6px 5px; }
+            .top-bar { position: static; }
+        }
     </style>
 </head>
 <body>
 
-<!-- СПРАЙТ ВСТРОЕННЫХ SVG-ИКОНОК РЕСУРСОВ -->
+<!-- СПРАЙТ SVG ИКОНОК -->
 <svg style="display:none;" xmlns="http://www.w3.org/2000/svg">
-    <!-- Золото -->
     <symbol id="ico-gold" viewBox="0 0 24 24">
         <circle cx="12" cy="12" r="10" fill="#f59e0b" stroke="#fde68a" stroke-width="2"/>
         <circle cx="12" cy="12" r="6" fill="#fbbf24"/>
         <path d="M12 8v8M9 11h6" stroke="#78350f" stroke-width="1.8" stroke-linecap="round"/>
     </symbol>
-    <!-- Алмазы -->
     <symbol id="ico-diamond" viewBox="0 0 24 24">
         <polygon points="6,3 18,3 22,9 12,21 2,9" fill="#38bdf8" stroke="#bae6fd" stroke-width="1.5"/>
         <polyline points="2,9 22,9" stroke="#bae6fd" stroke-width="1.2"/>
         <polyline points="6,3 12,9 18,3" fill="none" stroke="#e0f2fe" stroke-width="1.2"/>
     </symbol>
-    <!-- Изумруды -->
     <symbol id="ico-emerald" viewBox="0 0 24 24">
         <polygon points="8,2 16,2 21,7 21,17 16,22 8,22 3,17 3,7" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5"/>
         <rect x="8" y="7" width="8" height="10" fill="#34d399" opacity="0.6"/>
     </symbol>
-    <!-- Камень -->
+    <symbol id="ico-shares" viewBox="0 0 24 24">
+        <rect x="3" y="16" width="18" height="5" rx="1" fill="#6366f1" stroke="#c7d2fe" stroke-width="1.3"/>
+        <rect x="6" y="10" width="12" height="5" rx="1" fill="#818cf8" stroke="#e0e7ff" stroke-width="1.3"/>
+        <polygon points="12,3 16,9 8,9" fill="#a5b4fc" stroke="#eef2ff" stroke-width="1.3"/>
+    </symbol>
     <symbol id="ico-stone" viewBox="0 0 24 24">
         <polygon points="4,18 2,10 8,4 17,5 22,12 19,20 9,21" fill="#9ca3af" stroke="#e5e7eb" stroke-width="1.5"/>
         <polyline points="8,4 12,12 19,20" fill="none" stroke="#4b5563" stroke-width="1.5"/>
     </symbol>
-    <!-- Магическая пыль -->
     <symbol id="ico-dust" viewBox="0 0 24 24">
         <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="#c084fc" stroke="#f3e8ff" stroke-width="1.5"/>
-        <circle cx="5" cy="5" r="2" fill="#e879f9"/>
-        <circle cx="19" cy="19" r="1.8" fill="#e879f9"/>
     </symbol>
-    <!-- ZAR -->
     <symbol id="ico-zar" viewBox="0 0 24 24">
         <polygon points="12,1 22,6.5 22,17.5 12,23 2,17.5 2,6.5" fill="#d97706" stroke="#fef08a" stroke-width="1.8"/>
         <text x="12" y="15.5" font-family="Arial, sans-serif" font-weight="900" font-size="10" fill="#fff" text-anchor="middle">Z</text>
     </symbol>
-    <!-- GRAM -->
     <symbol id="ico-gram" viewBox="0 0 24 24">
         <polygon points="12,2 22,8 12,22 2,8" fill="#2563eb" stroke="#93c5fd" stroke-width="1.5"/>
         <line x1="12" y1="2" x2="12" y2="22" stroke="#93c5fd" stroke-width="1.5"/>
@@ -384,391 +415,1060 @@
 
 <div class="container">
 
+    <!-- STICKY UTC CLOCK & ADVISOR TRIGGER -->
+    <div class="top-bar">
+        <div class="utc-clock" id="utc-clock">
+            <span class="utc-pill" id="utc-phase-label">Загрузка UTC...</span>
+            <span id="utc-deadlines"></span>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-sm" onclick="openAdvisor('rates')">⚙️ Курсы (<span id="top-zar-rate">1000 ZAR = $1.88</span>)</button>
+            <button class="btn btn-primary" onclick="openAdvisor('phase')">🤖 Советник фазы (Эмуляция)</button>
+        </div>
+    </div>
+
     <!-- HERO HEADER -->
     <header class="hero">
-        <div class="subtitle">Прагматичная стратегия • Экономия Казны • ROI (Сезон 1)</div>
+        <div class="subtitle">Стратегия: ROI-Снайпер • Ликвид = ТОЛЬКО ZAR (1 Сезон)</div>
         <h1>ОРДА: Земли Раздора</h1>
-        <p style="color: var(--text-muted); max-width: 720px; margin: 0 auto 18px; font-size: 0.9rem;">
-            Главная цель сезона — <strong>чистая прибыль клана</strong> (Добытые ресурсы минус Затраты на прокачку и усилители). Не покупайте лишние уровни и не сливайте лимиты магазина впустую!
+        <p style="color: var(--text-muted); max-width: 820px; margin: 0 auto; font-size: 0.88rem;">
+            Вывести в реальные деньги можно <strong>только ZAR</strong>. Остальные ресурсы невыводимы — они нужны лишь чтобы <strong>не покупать их за донат на постройки</strong> и через <strong>Ускорение добычи</strong> превращать неликвидные Золото и Изумруды в живой кэш на шахтах ZAR! <strong>Никогда не тратьте ликвидный ZAR/GRAM ради удержания неликвидных шахт.</strong>
         </p>
         <div class="stats-bar">
-            <div class="stat-box">
-                <div class="num">10 дней</div>
-                <div class="label">50 фаз (ПН–ПТ, 10:00–20:00 UTC)</div>
-            </div>
-            <div class="stat-box">
-                <div class="num">3 хода</div>
-                <div class="label">На команду в день (+пул клана)</div>
-            </div>
-            <div class="stat-box">
-                <div class="num">Max 5</div>
-                <div class="label">Отрядов клана на 1 клетке</div>
-            </div>
-            <div class="stat-box">
-                <div class="num">3 слота</div>
-                <div class="label">Бесплатная ротация через базу</div>
-            </div>
-            <div class="stat-box">
-                <div class="num">+2400</div>
-                <div class="label">Макс. силы от сета экипировки</div>
-            </div>
+            <div class="stat-box"><div class="num">ZAR</div><div class="label">Единственный ликвид ($)</div></div>
+            <div class="stat-box"><div class="num">4 хода</div><div class="label">Обычных ходов в день</div></div>
+            <div class="stat-box"><div class="num">Max 5</div><div class="label">Отрядов на 1 клетке</div></div>
+            <div class="stat-box"><div class="num">2 / день</div><div class="label">Лимит открытий (0→I)</div></div>
+            <div class="stat-box"><div class="num">+2400</div><div class="label">Макс. бонус сета</div></div>
         </div>
     </header>
 
-    <!-- РАЗДЕЛ 1: СБОРКА КОМАНДЫ И СЕТА -->
-    <div class="section-title">
-        <span class="step">1</span> Сборка Команды: Статы, Контрпики и Сет
+    <!-- ОПЕРАТИВНЫЙ ПЕРЕКЛЮЧАТЕЛЬ РЕЖИМОВ ВНУТРИ ROI-СНАЙПЕРА -->
+    <div class="mode-switcher">
+        <button class="mode-btn active" onclick="switchMode('start', this)">
+            <strong>1. Старт и Переезд</strong>
+            <small>День 1 (10:00 UTC) и День 6</small>
+        </button>
+        <button class="mode-btn" onclick="switchMode('routine', this)">
+            <strong>2. Рутина и Ротация</strong>
+            <small>Фазы 1–4: алхимия в ZAR</small>
+        </button>
+        <button class="mode-btn" onclick="switchMode('phase5', this)">
+            <strong>3. Штурм Ночной доли</strong>
+            <small>Фаза 5: бусты ТОЛЬКО под ZAR</small>
+        </button>
+        <button class="mode-btn" onclick="switchMode('friday', this)">
+            <strong>4. Пятница и Финал</strong>
+            <small>Выходные / Переезд / День 10</small>
+        </button>
     </div>
 
-    <div class="grid-2">
+    <!-- ПАНЕЛЬ РЕЖИМА 1 -->
+    <div id="mode-start" class="mode-panel active">
+        <div class="grid-2">
+            <div class="card">
+                <h3>План на День 1 (Понедельник, Фаза 1–2) <span class="badge badge-red">Лимит: 2 открытия 0→I</span></h3>
+                <ul class="styled-list">
+                    <li><strong>Приоритет целей №1 (Чистый кэш):</strong> <strong>Богатая ZAR</strong> (<span class="usd" data-dyn="zar-rich-day">$281/д</span>), <strong>Средняя ZAR</strong> (<span class="usd" data-dyn="zar-med-day">$169/д</span>), <strong>Бедная ZAR</strong> (<span class="usd" data-dyn="zar-poor-day">$112/д</span>).</li>
+                    <li><strong>Приоритет №2 (Топливо казны и Экосистема):</strong> <strong>Shares Ziggurat</strong> (высокий номинал покупки, если клан копит акции), а также <strong>Золото / Алмазы / Изумруды</strong> — ровно на постройку Ядра клана без вложений с личного баланса.</li>
+                    <li><strong>Какие 2 способности открыть в День 1 (стоят 0 ZAR!):</strong>
+                        <br>• Если до шахты ZAR <strong>5–6 шагов</strong>: открываем <strong>Телепорт (I→II)</strong> + <strong>Доп. приказы (I→II)</strong>.
+                        <br>• Если хватает <strong>4 обычных ходов</strong>: открываем <strong>Телепорт (I→II)</strong> + <strong>Укрепление (I→II)</strong>.</li>
+                    <li><strong>«Идти сразу»:</strong> На пустые шахты в Фазе 1 отправляйте 1 быстрый отряд с галочкой <em>«Идти сразу»</em>, в Фазе 2 остальные <strong>прыгают Телепортом за 1 ход</strong>.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Дни 2–3: Схема «Неликвид → Живой ZAR» <span class="badge badge-green">0 ZAR из казны</span></h3>
+                <ul class="styled-list">
+                    <li><strong>День 2:</strong> Открываем оставшуюся из тройки (<strong>Укрепление</strong> или <strong>Доп. приказы</strong>) + <strong>Разведка I</strong> (радиус 1 от <em>любого</em> отряда клана). Все траты — в неликвиде!</li>
+                    <li><strong>День 3 (Обязательно!):</strong> Открываем <strong>Ускорение добычи I</strong> (60M Золота + 50K Изумрудов = <strong>0 ZAR!</strong>) и при стабильном удержании <strong>Ур. II</strong>.</li>
+                    <li><strong>Магия окупаемости:</strong> Нажимая Ускорение на Богатой шахте ZAR, вы превращаете невыводимые Золото+Изумруды в живые <strong>+6 250 ZAR (<span class="usd" data-dyn="zar-rich-boost">+$11.72</span>) за клик</strong>!</li>
+                    <li><strong>Лекаря НЕ открываем (тем более III–IV за 15K–25K ZAR):</strong> это слив живого кэша.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- ПАНЕЛЬ РЕЖИМА 2 -->
+    <div id="mode-routine" class="mode-panel">
+        <div class="grid-2">
+            <div class="card">
+                <h3>Тактика Фаз 1–4: «Стек из 5 и Карусель» <span class="badge badge-gold">Расход кэша: 0 ZAR</span></h3>
+                <ul class="styled-list">
+                    <li><strong>Общий приход:</strong> При атаке на занятую шахту ZAR <strong>НЕ ставьте «Идти сразу»</strong> — все отряды дождутся самого дальнего и войдут единым стеком.</li>
+                    <li><strong>Очерёдность на клетке:</strong> Ставьте самый целый отряд с полным сетом (+2400) на <strong>1-е место</strong>, побитых — вниз (в подкрепление).</li>
+                    <li><strong>Бесплатная карусель лечения:</strong> Побитых и отряды 6/7 уводим на базу (<strong>+25% max HP бесплатно</strong> за полную фазу), вместо них выводим свежий Резерв.</li>
+                    <li><strong>Снайпинг 150%+ ZAR-шахт:</strong> Если вчера шахту ZAR не держали или выбили в ничью — 50% недобытого перешло в её пул сегодня!</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Чеклист на каждую фазу (до 105-й минуты) <span class="badge badge-green">5 шагов</span></h3>
+                <div class="checklist" id="phase-checklist">
+                    <label class="chk-item"><input type="checkbox" onchange="this.parentElement.classList.toggle('done')"> <span><strong>1.</strong> Проверить итоги, остаток HP и где нужны подкрепления на шахтах ZAR.</span></label>
+                    <label class="chk-item"><input type="checkbox" onchange="this.parentElement.classList.toggle('done')"> <span><strong>2.</strong> Увести побитых и 6/7 на базу (забрать воскресших орков и +25% HP).</span></label>
+                    <label class="chk-item"><input type="checkbox" onchange="this.parentElement.classList.toggle('done')"> <span><strong>3.</strong> До <strong>100-й мин</strong>: Разведка на спорную цель и бусты (ТОЛЬКО если шахта даёт живой ZAR!).</span></label>
+                    <label class="chk-item"><input type="checkbox" onchange="this.parentElement.classList.toggle('done')"> <span><strong>4.</strong> Проверить риск <strong>встречного боя на границе</strong> (там не работает Укрепление!).</span></label>
+                    <label class="chk-item"><input type="checkbox" onchange="this.parentElement.classList.toggle('done')"> <span><strong>5.</strong> До <strong>105-й мин</strong>: Укрепление, Ускорение (строго на ZAR!), порядок отрядов на клетке.</span></label>
+                </div>
+                <button class="btn btn-sm" style="margin-top:8px;" onclick="resetChecklist()">Сбросить галочки</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ПАНЕЛЬ РЕЖИМА 3 -->
+    <div id="mode-phase5" class="mode-panel">
+        <div class="grid-2">
+            <div class="card">
+                <h3>Тайминг Фазы 5 (18:00–19:45 UTC): «Двойной кэш» <span class="badge badge-red">2 доли ZAR</span></h3>
+                <ul class="styled-list">
+                    <li><strong>Правило долей (стр. 25):</strong> Захват/удержание шахты по итогам боя Фазы 5 приносит <strong>Ночную долю (20:00 UTC) + Фазу 1 утра</strong> (в Дни 1–9).</li>
+                    <li><strong>Когда тратить 5 000 ZAR (<span data-dyn="usd-5k">$9.38</span>) на Экстренное лечение:</strong>
+                        <br>• На <strong>Богатой ZAR</strong>: на кону <strong>50 000 ZAR (<span class="usd" data-dyn="zar-rich-2sh">$93.75</span>)</strong> → окупается с запасом ×10!
+                        <br>• На <strong>Средней ZAR</strong>: на кону <strong>30 000 ZAR (<span class="usd" data-dyn="zar-med-2sh">$56.25</span>)</strong> → окупается ×6!
+                        <br>• На <strong>Бедной ZAR</strong>: на кону <strong>20 000 ZAR (<span class="usd" data-dyn="zar-poor-2sh">$37.50</span>)</strong> → окупается ×4, если без +25% HP мы проигрываем бой.</li>
+                    <li><strong>Ускорение добычи в Фазе 5:</strong> Ускоряет Ночную долю — прожимайте на самой жирной шахте ZAR перед блокировкой.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Строгий запрет на трату ликвидного ZAR / GRAM <span class="badge badge-gold">Не сливать кэш!</span></h3>
+                <ul class="styled-list">
+                    <li><strong>Золото, Изумруды, Алмазы:</strong> Даже в Фазе 5 <strong>НЕ покупайте</strong> туда Экстренное лечение за 5 000 ZAR (или GRAM) и Сокращение отката за 7 000 ZAR — вы отдаёте реальные деньги за невыводимые ресурсы!</li>
+                    <li><strong>Shares Ziggurat:</strong> Поскольку Shares невыводимы, по умолчанию Советник <strong>НЕ рекомендует</strong> тратить на них живой ZAR (если только клан вручную не включит опцию инвестиции в Shares в настройках).</li>
+                    <li><strong>Сокращение восстановления (7 000 ZAR):</strong> Покупаем только на Богатой/Средней шахте ZAR при гибели всех 7 орков ключевого пака (+2400 сет) и отсутствии резервов.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- ПАНЕЛЬ РЕЖИМА 4 -->
+    <div id="mode-friday" class="mode-panel">
+        <div class="grid-2">
+            <div class="card">
+                <h3>Первая Пятница (День 5, Фаза 5): «Переезд 15 Шахт» <span class="badge badge-green">День 6 = 10:00 UTC</span></h3>
+                <ul class="styled-list">
+                    <li><strong>Переезд в Понедельник (День 6):</strong> Все 15 шахт переедут на новые клетки, а отряды останутся на местах. Кто стоит на новой шахте — сразу её владелец с Фазы 1!</li>
+                    <li><strong>Куда НЕ встанут новые шахты (стр. 27):</strong> Никогда на места старых шахт и никогда вплотную к другим шахтам. Богатые шахты появляются ближе к центру, ближайшие к базам — на равной дистанции (±2 шага).</li>
+                    <li><strong>Пятничный манёвр:</strong> На старых шахтах ZAR держите только защиту Ночной доли. Свободные здоровые отряды рассыпьте по 1 на пустых клетках ближе к центру (не на старых шахтах!). Раненых заведите на базу <strong>до 19:45</strong> (+25% HP в 20:00).</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Финальный День 10 (Вторая Пятница) <span class="badge badge-red">Финиш кэша</span></h3>
+                <ul class="styled-list">
+                    <li><strong>День 10 (стр. 26, 42):</strong> Недобытый остаток никуда не переносится и сгорает. В Фазе 5 начисляется <strong>только Ночная доля</strong> (1 доля, утренней Фазы 1 уже не будет).</li>
+                    <li><strong>Что делать с неликвидом в Дни 9–10:</strong> Слейте все оставшиеся дневные заряды Ускорения добычи в шахты ZAR, чтобы выжать максимум выводимого кэша, и не вкладывайте больше личный неликвид в казну без необходимости.</li>
+                    <li><strong>Возврат в выходные:</strong> Погибший в Фазе 5 пятницы орк вернётся в строй только к <strong>Фазе 4 понедельника</strong> (СБ и ВС не считаются).</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- РАСПИСАНИЕ ФАЗЫ -->
+    <div class="card" style="margin-top: 18px;">
+        <h3>⏱️ Регламент каждой 2-часовой фазы (10:00, 12:00, 14:00, 16:00, 18:00 UTC)</h3>
+        <div class="phase-bar">
+            <div class="phase-seg seg-orders">
+                <div class="seg-time">00:00 – 01:35 (95 мин)</div>
+                <div class="seg-desc">Итоги боя, вывод резервов, увод раненых на базу (+25% HP за полную фазу), выставление приказов, галочки <em>«Идти сразу»</em> и очереди.</div>
+            </div>
+            <div class="phase-seg seg-boost">
+                <div class="seg-time">01:35 – 01:40 (до 100-й мин!)</div>
+                <div class="seg-desc"><strong>Разведка</strong> на цель ZAR (смотрим чужие ходы и X/4). <strong>Дедлайн покупки усилителей</strong> (11:40, 13:40, 15:40, 17:40, 19:40 UTC).</div>
+            </div>
+            <div class="phase-seg seg-lock">
+                <div class="seg-time">01:40 – 01:45 (105-я мин)</div>
+                <div class="seg-desc"><strong>Укрепление</strong>, <strong>Ускорение</strong> (на ZAR!), финальные ТП и применение бустов. На 105-й мин — <strong>БЛОКИРОВКА</strong> (15 мин расчёт).</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ВКЛАДКИ СПРАВОЧНИКА -->
+    <div class="ref-tabs">
+        <button class="ref-tab active" onclick="switchRef('mines', this)">1. Шахты: Кэш vs Неликвид</button>
+        <button class="ref-tab" onclick="switchRef('abilities', this)">2. Способности (Стоимость)</button>
+        <button class="ref-tab" onclick="switchRef('combat', this)">3. Бой, Сет и Эмоции</button>
+        <button class="ref-tab" onclick="switchRef('rules', this)">4. Железные правила</button>
+    </div>
+
+    <!-- СПРАВОЧНИК 1: ШАХТЫ -->
+    <div id="ref-mines" class="ref-panel active">
         <div class="card">
-            <h3>Распределение Power по 7 эмоциям <span class="badge badge-gold">1 Skin Tone на пачку</span></h3>
+            <h3>Доходность 15 шахт: Живой кэш (ZAR) vs Номинал покупки (Неликвид) <span class="badge badge-gold">Автопересчёт</span></h3>
+            <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 10px;">
+                Нажмите <strong>«⚙️ Курсы»</strong>, чтобы обновить рыночную стоимость покупки ресурсов (статичен только <code>1 Сапфир = $0.075</code>). Помните: <strong>выводятся только ZAR</strong>.
+            </p>
             <table class="data-table">
                 <thead>
                     <tr>
-                        <th>Эмоция (Приоритет Power)</th>
-                        <th>HP / АТК / ЗАЩ</th>
-                        <th>Пассив и кого контрит (Counters)</th>
+                        <th>Ресурс и Статус вывода</th>
+                        <th>Богатая (50% / 1 доля)</th>
+                        <th>Средняя (30% / 1 доля)</th>
+                        <th>Бедная (20% / 1 доля)</th>
+                        <th>Окупаемость бустов за ZAR</th>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>To The Moon</strong><br><small style="color:#ff6b6b">#1 Макс. Power (Главный ДД)</small></td>
-                        <td>27% / <strong>53%</strong> / 20%</td>
-                        <td>15% шанс: игнор 46,7% защиты.<br><em>Сильнее против:</em> Capped, Shoked</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Shoked</strong><br><small style="color:#ff6b6b">#2 Макс. Power (Анти-хил)</small></td>
-                        <td>32% / <strong>43%</strong> / 25%</td>
-                        <td>15% при попадании: режет When TGE и In Love на 60%.<br><em>Сильнее против:</em> When TGE, In Love</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Greeting</strong><br><small style="color:#81c784">#3 Макс. Power (Щитовик)</small></td>
-                        <td><strong>46%</strong> / 24% / 30%</td>
-                        <td>15% в раунд: щит раненому ≈21% своего max HP.<br><em>Сильнее против:</em> To The Moon, Do Something</td>
-                    </tr>
-                    <tr>
-                        <td><strong>In Love</strong><br><small style="color:#81c784">#4 Макс. Power (Целитель)</small></td>
-                        <td><strong>42%</strong> / 26% / 32%</td>
-                        <td>15% в раунд: хил раненого ≈16% своего max HP.<br><em>Сильнее против:</em> To The Moon, Greeting</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Do Something</strong><br><small style="color:#e5b869">#5 Power (Берсерк)</small></td>
-                        <td>34% / <strong>42%</strong> / 24%</td>
-                        <td>5% шанс: доп. удар ×1.63.<br><em>Сильнее против:</em> When TGE, In Love</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Capped</strong><br><small style="color:#81c784">#6 Power (Прикрытие)</small></td>
-                        <td><strong>43%</strong> / 22% / <strong>35%</strong></td>
-                        <td>50% шанс: спасает союзника от смертельного удара.<br><em>Сильнее против:</em> Do Something, Shoked</td>
-                    </tr>
-                    <tr>
-                        <td><strong>When TGE</strong><br><small style="color:#e5b869">#7 Power (Баффер)</small></td>
-                        <td>36% / 34% / 30%</td>
-                        <td>15% в раунд: +14% к атаке всей команды.<br><em>Сильнее против:</em> Capped, Greeting</td>
-                    </tr>
-                </tbody>
+                <tbody id="mines-roi-body"></tbody>
             </table>
         </div>
+    </div>
 
+    <!-- СПРАВОЧНИК 2: СПОСОБНОСТИ -->
+    <div id="ref-abilities" class="ref-panel">
         <div class="card">
-            <h3>Бонус Сета Экипировки и Слоты <span class="badge badge-red">До +2400 Силы</span></h3>
-            <table class="data-table" style="margin-bottom: 12px;">
-                <thead>
-                    <tr>
-                        <th>Предмет</th>
-                        <th>4 шт.</th>
-                        <th>5 шт.</th>
-                        <th>6 шт.</th>
-                        <th>7 шт. (Макс)</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>Logo</strong> (Логотип)</td>
-                        <td>+400</td>
-                        <td>+500</td>
-                        <td>+700</td>
-                        <td><strong>+1000</strong></td>
-                    </tr>
-                    <tr>
-                        <td><strong>Earring</strong> (Серьга)</td>
-                        <td>+400</td>
-                        <td>+500</td>
-                        <td>+700</td>
-                        <td><strong>+1000</strong></td>
-                    </tr>
-                    <tr>
-                        <td><strong>Bracelet</strong> (Носят 4 из 7)</td>
-                        <td><strong>+400</strong></td>
-                        <td>—</td>
-                        <td>—</td>
-                        <td>—</td>
-                    </tr>
-                </tbody>
-            </table>
-            <ul class="styled-list">
-                <li><strong>Влияние сета:</strong> Каждый живой орк получает <strong>1/7 бонуса сета</strong> к своей силе для атаки и защиты (при +2400 это +342 силы каждому орку).</li>
-                <li><strong>Лайфхак с двойным Logo:</strong> Семейства (TON + Professor TON, Bitcoin + Golden Bitcoin, Zargates + Zargates Business) считаются вместе. Орк с <strong>2 логотипами одного семейства дает вес 2 в сет</strong>! Это сохранит бонус +1000 даже при гибели 1 орка.</li>
-                <li><strong>Зачем нужны 3 команды (21 NFT):</strong> Не для того, чтобы платить за их лечение, а чтобы <strong>бесплатно менять раненую Команду №1 на свежую Команду №2 через базу</strong>!</li>
-            </ul>
-        </div>
-    </div>
-
-    <!-- РАЗДЕЛ 2: УМНАЯ ЭКОНОМИКА С ИКОНКАМИ РЕСУРСОВ -->
-    <div class="section-title">
-        <span class="step">2</span> Экономика и ROI: Что качать, а на чем НЕ сливать Казну
-    </div>
-
-    <!-- Легенда иконок -->
-    <div class="res-legend">
-        <span><strong>Обозначения ресурсов:</strong></span>
-        <span class="res-chip"><svg><use href="#ico-gold"/></svg> Золото</span>
-        <span class="res-chip"><svg><use href="#ico-diamond"/></svg> Алмазы</span>
-        <span class="res-chip"><svg><use href="#ico-emerald"/></svg> Изумруды</span>
-        <span class="res-chip"><svg><use href="#ico-stone"/></svg> Камень</span>
-        <span class="res-chip"><svg><use href="#ico-dust"/></svg> Магич. пыль</span>
-        <span class="res-chip"><svg><use href="#ico-zar"/></svg> ZAR</span>
-        <span class="res-chip"><svg><use href="#ico-gram"/></svg> GRAM</span>
-    </div>
-
-    <div class="grid-2">
-        <!-- Способности: Ядро vs Ловушки -->
-        <div class="card">
-            <h3>1. Способности клана: Оптимальный выбор <span class="badge badge-green">Не качайте всё подряд!</span></h3>
-            <p style="font-size: 0.83rem; color: var(--text-muted); margin-bottom: 10px;">
-                Качать все 6 способностей невыгодно. Качайте <strong>только 3 ключевые (Ядро)</strong> + дешевую Разведку I:
-            </p>
+            <h3>Стоимость способностей: разделение на Ликвидный ZAR и Неликвид <span class="badge badge-green">Ядро стоит 0 ZAR!</span></h3>
             <table class="data-table">
                 <thead>
                     <tr>
                         <th>Способность</th>
-                        <th>План</th>
-                        <th>Цена нужных уровней</th>
-                        <th>Почему именно так (ROI)</th>
+                        <th>Ур. I</th>
+                        <th>Ур. II</th>
+                        <th>Ур. III</th>
+                        <th>Ур. IV</th>
+                        <th>Вердикт (Ликвидность)</th>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr class="priority-row">
-                        <td><strong>1. Доп. приказы</strong></td>
-                        <td><span class="badge badge-green">Берем Ур. II</span><br><small>День 1 (ПН)</small></td>
-                        <td>
-                            <div style="margin-bottom:4px;"><small>Ур.I:</small> <span class="res-chip" title="Золото"><svg><use href="#ico-gold"/></svg>60M</span> <span class="res-chip" title="Алмазы"><svg><use href="#ico-diamond"/></svg>400</span></div>
-                            <div><small>Ур.II:</small> <span class="res-chip" title="Золото"><svg><use href="#ico-gold"/></svg>80M</span> <span class="res-chip" title="Алмазы"><svg><use href="#ico-diamond"/></svg>600</span></div>
-                        </td>
-                        <td><strong>Обязательно:</strong> дает +3 хода в день. Без них не дойти до шахты (4–5 клеток) в 1-й фазе сезона.</td>
-                    </tr>
-                    <tr class="priority-row">
-                        <td><strong>2. Телепорт</strong></td>
-                        <td><span class="badge badge-green">Берем Ур. II</span><br><small>День 1 (ПН)</small></td>
-                        <td>
-                            <div style="margin-bottom:4px;"><small>Ур.I:</small> <span class="res-chip" title="Золото"><svg><use href="#ico-gold"/></svg>35M</span> <span class="res-chip" title="Магич. пыль"><svg><use href="#ico-dust"/></svg>35</span></div>
-                            <div><small>Ур.II:</small> <span class="res-chip" title="Золото"><svg><use href="#ico-gold"/></svg>60M</span> <span class="res-chip" title="Магич. пыль"><svg><use href="#ico-dust"/></svg>65</span></div>
-                        </td>
-                        <td><strong>Обязательно:</strong> прыжок на 4 клетки экономит 3 хода и позволяет бесплатно крутить резервы через базу.</td>
-                    </tr>
-                    <tr class="priority-row">
-                        <td><strong>3. Укрепление</strong></td>
-                        <td><span class="badge badge-green">Берем Ур. I–II</span><br><small>День 2 (ВТ)</small></td>
-                        <td>
-                            <div style="margin-bottom:4px;"><small>Ур.I:</small> <span class="res-chip" title="Золото"><svg><use href="#ico-gold"/></svg>40M</span> <span class="res-chip" title="Камень"><svg><use href="#ico-stone"/></svg>2.4K</span></div>
-                            <div><small>Ур.II:</small> <span class="res-chip" title="Золото"><svg><use href="#ico-gold"/></svg>70M</span> <span class="res-chip" title="Камень"><svg><use href="#ico-stone"/></svg>4.3K</span></div>
-                        </td>
-                        <td><strong>Топ за свои деньги:</strong> тратит обычный Камень и дает −20% урона всем 5 отрядам на шахте.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>4. Разведка</strong></td>
-                        <td><span class="badge badge-gold">Хватит Ур. I</span><br><small>День 2 (ВТ)</small></td>
-                        <td>
-                            <small>Ур.I:</small> <span class="res-chip" title="Золото"><svg><use href="#ico-gold"/></svg>55M</span> <span class="res-chip" title="Алмазы"><svg><use href="#ico-diamond"/></svg>600</span>
-                        </td>
-                        <td>Достаточно Ур. I (радиус 1 от любого отряда клана), чтобы раз в день проверить цель перед 5-й фазой.</td>
-                    </tr>
-                    <tr class="skip-row">
-                        <td><strong>5. Ускор. добычи</strong></td>
-                        <td><span class="badge badge-gray">Пропуск / Ур. I</span><br><small>Под 150% шахту</small></td>
-                        <td>
-                            <small>Ур.I:</small> <span class="res-chip" title="Золото"><svg><use href="#ico-gold"/></svg>60M</span> <span class="res-chip" title="Изумруды"><svg><use href="#ico-emerald"/></svg>50K</span>
-                        </td>
-                        <td>Дает лишь +25% к <em>одной доле</em> (1/6 дня), а при потере шахты сгорает. Брать Ур. I только под Богатую шахту.</td>
-                    </tr>
-                    <tr class="skip-row">
-                        <td><strong>6. Лекарь</strong></td>
-                        <td><span class="badge badge-red">НЕ КАЧАТЬ!</span><br><small>Ловушка казны</small></td>
-                        <td>
-                            <small>Экономия клану:</small><br>
-                            <span class="res-chip" title="Золото"><svg><use href="#ico-gold"/></svg>525M</span>
-                            <span class="res-chip" title="Изумруды"><svg><use href="#ico-emerald"/></svg>380K</span>
-                            <span class="res-chip" title="ZAR"><svg><use href="#ico-zar"/></svg>40K</span>
-                        </td>
-                        <td><strong>Бесполезная трата:</strong> лечит всего на 15% (потолок 85%). Выгоднее бесплатно лечиться на базе (+25%), меняя слот на резерв!</td>
-                    </tr>
-                </tbody>
+                <tbody id="abilities-roi-body"></tbody>
             </table>
             <div class="callout green">
-                ✅ <strong>Итоговый стартовый банк клана на 2 дня (только нужное Ядро):</strong><br>
-                <span class="res-chip"><svg><use href="#ico-gold"/></svg> 400M Золота</span>
-                <span class="res-chip"><svg><use href="#ico-diamond"/></svg> 1 600 Алмазов</span>
-                <span class="res-chip"><svg><use href="#ico-dust"/></svg> 100 Магич. пыли</span>
-                <span class="res-chip"><svg><use href="#ico-stone"/></svg> 6 700 Камня</span>
-                <span class="res-chip"><svg><use href="#ico-emerald"/></svg> 0 Изумрудов</span>
-            </div>
-        </div>
-
-        <!-- Платные усилители: Когда (не) покупать -->
-        <div class="card">
-            <h3>2. Расходники на битву: Правило окупаемости <span class="badge badge-gold">Не сливайте лимиты!</span></h3>
-            <p style="font-size: 0.83rem; color: var(--text-muted); margin-bottom: 10px;">
-                Лимиты в Полевом магазине — это <strong>потолок игры, а НЕ план трат</strong>. В 90% фаз ваш расход должен быть <strong>0 ресурсов</strong>!
-            </p>
-            <table class="data-table" style="margin-bottom: 12px;">
-                <thead>
-                    <tr>
-                        <th>Усилитель и Цена</th>
-                        <th>Когда НЕ покупать (90% случаев)</th>
-                        <th>Единственный случай, когда покупать</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>
-                            <strong>Экстренное лечение</strong><br>
-                            <span class="res-chip"><svg><use href="#ico-gram"/></svg>2 GRAM</span> или
-                            <span class="res-chip"><svg><use href="#ico-zar"/></svg>5 000 ZAR</span><br>
-                            <small>(+25% HP в поле, лимит 3/день)</small>
-                        </td>
-                        <td>• Есть живая резервная команда на базе.<br>• Бой идет за Бедную/Среднюю шахту в Фазах 1–4.</td>
-                        <td><strong>Фаза 5 на Богатой шахте:</strong> ваш топ-отряд стоит на 1-м месте в очереди под Укреплением, и эти +25% HP удержат вам Ночную + Утреннюю долю (выгода > 5 000 ZAR).</td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <strong>Сокращение восст.</strong><br>
-                            <span class="res-chip"><svg><use href="#ico-gram"/></svg>3 GRAM</span> или
-                            <span class="res-chip"><svg><use href="#ico-zar"/></svg>7 000 ZAR</span><br>
-                            <small>(−1 фаза отката при гибели всех 7 орков)</small>
-                        </td>
-                        <td>• <strong>Никогда не покупайте</strong>, если у игрока есть Команда №2 или №3 в резерве! Просто выведите резерв бесплатно, пока первая спит 3 фазы.</td>
-                        <td>Только в финальной битве за ключевую 150% шахту, когда у топ-игрока с сетом +2400 выбиты все резервы, и нужно сократить откат на 1–2 фазы.</td>
-                    </tr>
-                </tbody>
-            </table>
-            <div class="callout">
-                💡 <strong>Как считать выгоду перед покупкой буста за <span class="res-chip"><svg><use href="#ico-zar"/></svg>5 000–7 000 ZAR</span>:</strong><br>
-                Посмотрите на карточку шахты (число «За эту фазу»). Если вы берете шахту в <strong>Фазе 5</strong>, вы получаете <strong>2 доли</strong> (Ночную + Фазу 1 утра). Покупайте усилитель ТОЛЬКО если ценность этих 2 долей выше цены усилителя!
-            </div>
-            <div class="callout danger" style="margin-top: 10px;">
-                ⚠️ <strong>Поздняя оплата:</strong> Если купили усилитель на 99-й минуте, но транзакция прошла после блокировки, он не сгорит — он попадет в <strong>«Сохранённые кредиты»</strong>, и вы бесплатно примените его в следующей нужной фазе.
+                💡 <strong>Главный инсайт:</strong> Все ключевые уровни (<strong>Телепорт I–II, Доп. приказы I–II, Укрепление I–II, Разведка I, Ускорение I–II</strong>) не требуют ни одного ликвидного ZAR! А вот Ур. IV Разведки (10K ZAR) и Ур. III–IV Лекаря (15K/25K ZAR) жрут реальные выводимые деньги.
             </div>
         </div>
     </div>
 
-    <!-- РАЗДЕЛ 3: РЕГЛАМЕНТ ФАЗЫ (160PX BAR) И МЕХАНИКА БОЯ -->
-    <div class="section-title">
-        <span class="step">3</span> Поминутный Регламент Фазы и Механика Боя
-    </div>
-
-    <div class="card" style="margin-bottom: 20px;">
-        <h3>⏱️ Расписание каждых 2 часов (Фазы: 10:00, 12:00, 14:00, 16:00, 18:00 UTC)</h3>
-        <div class="phase-bar">
-            <div class="phase-seg seg-orders">
-                <div class="seg-time">00:00 – 01:35 (Первые 95 минут)</div>
-                <div class="seg-desc">
-                    • Оценка итогов боя и остатка HP.<br>
-                    • <strong>Бесплатная ротация:</strong> раненые прыгают на Базу (+25% HP за полную фазу стояния), свежий Резерв выходит на карту.<br>
-                    • Выставление черновых приказов и порядка очереди на клетках.
-                </div>
+    <!-- СПРАВОЧНИК 3: БОЙ, СЕТ, ЭМОЦИИ -->
+    <div id="ref-combat" class="ref-panel">
+        <div class="grid-2">
+            <div class="card">
+                <h3>Эмоции, роли и Counters (стр. 45–46)</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr><th>Эмоция (Приоритет Power)</th><th>HP/АТК/ЗАЩ</th><th>Пассив и Контрпики</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>To The Moon</strong> (#1 Power)</td><td>27 / <strong>53</strong> / 20</td><td>15%: игнор 46,7% защиты. <em>Бьёт:</em> Capped, Shoked</td></tr>
+                        <tr><td><strong>Shoked</strong> (#2 Power)</td><td>32 / <strong>43</strong> / 25</td><td>15%: режет When TGE и In Love на 60%. <em>Бьёт:</em> When TGE, In Love</td></tr>
+                        <tr><td><strong>Greeting</strong> (#3 Power)</td><td><strong>46</strong> / 24 / 30</td><td>15%: щит ≈21% своего max HP. <em>Бьёт:</em> To The Moon, Do Something</td></tr>
+                        <tr><td><strong>In Love</strong> (#4 Power)</td><td><strong>42</strong> / 26 / 32</td><td>15%: хил ≈16% своего max HP. <em>Бьёт:</em> To The Moon, Greeting</td></tr>
+                        <tr><td><strong>Do Something</strong> (#5 Power)</td><td>34 / <strong>42</strong> / 24</td><td>5%: доп. удар ×1,63. <em>Бьёт:</em> When TGE, In Love</td></tr>
+                        <tr><td><strong>Capped</strong> (#6 Power)</td><td><strong>43</strong> / 22 / <strong>35</strong></td><td>50%: спасает от смерти. <em>Бьёт:</em> Do Something, Shoked</td></tr>
+                        <tr><td><strong>When TGE</strong> (#7 Power)</td><td>36 / 34 / 30</td><td>15%: +14% атаки команде. <em>Бьёт:</em> Capped, Greeting</td></tr>
+                    </tbody>
+                </table>
             </div>
-            <div class="phase-seg seg-boost">
-                <div class="seg-time">01:35 – 01:40 (До 100-й минуты!)</div>
-                <div class="seg-desc">
-                    • <strong>Запуск Разведки</strong> на главную спорную шахту: смотрим чужие стрелки атак и остаток ходов врагов (0/3).<br>
-                    • <strong>Дедлайн покупки усилителей</strong> (в 11:40, 13:40, 15:40, 17:40, 19:40 UTC магазин закрывается!).
-                </div>
-            </div>
-            <div class="phase-seg seg-lock">
-                <div class="seg-time">01:40 – 01:45 (105-я минута)</div>
-                <div class="seg-desc">
-                    • Наложение <strong>Укрепления (−20% урона)</strong> на атакованную шахту.<br>
-                    • Финальные переброски <strong>Телепортом</strong>.<br>
-                    • <strong>На 105-й мин — БЛОКИРОВКА</strong> (15 мин расчёт).
-                </div>
+            <div class="card">
+                <h3>Формула боя и Сет +2400</h3>
+                <ul class="styled-list">
+                    <li><strong>Урон:</strong> <code>Атака × 100 / (100 + Защита)</code> (мин. 1). <strong>Стороны бьют на равных</strong>, разброса урона нет.</li>
+                    <li><strong>Порядок расчёта:</strong> Урон + Counters (+4,2% урона / −4,8% по себе) → <strong>Крит ×2</strong> (10% шанс + растёт с каждым попаданием без крита) → <strong>Укрепление ×0,8</strong> → Щит. Промах: 5%.</li>
+                    <li><strong>Масштабирование Power:</strong> <code>Стат × (Power / 150)^0,30</code>. Max HP фиксируется при первом входе NFT в сезон.</li>
+                    <li><strong>Сет (до +2400):</strong> Logo (4/5/6/7 → +400/500/700/1000) + Earring (+400..+1000) + Bracelet (4/7 → +400). Каждый живой орк получает <strong>1/7</strong> к атаке и защите.</li>
+                    <li><strong>Двойной Logo:</strong> Два логотипа одного семейства (TON / Bitcoin / Zargates) на одном орке дают <strong>вес 2 в сете</strong>! Если ZarNova не передала предметы хотя бы 1 орка — сет равен 0.</li>
+                </ul>
             </div>
         </div>
     </div>
 
-    <div class="grid-3">
-        <div class="card">
-            <h3>⚔️ Формула урона и Удары</h3>
-            <ul class="styled-list">
-                <li><strong>Базовый урон:</strong> <code>Атака × 100 / (100 + Защита)</code>. Защита 50 режет урон на треть, защита 100 — вдвое.</li>
-                <li><strong>Порядок множителей:</strong> База и Counters (+7% урона / +8% защиты) → Крит ×2 (10% шанс) → Первый удар ×1.2 (в 1-м раунде) → <strong>Укрепление ×0.8</strong> → Щит.</li>
-                <li><strong>Защита от невезения:</strong> Проиграли жребий первого удара (×1.2) — в следующем бою +15% к шансу, пока не выиграете.</li>
-            </ul>
-        </div>
-
-        <div class="card">
-            <h3>🌊 Стек из 5 и Очередность</h3>
-            <ul class="styled-list">
-                <li><strong>Бой 2 на 1 в первой волне:</strong> Если у вас на клетке 2 отряда, а враг привел 1 — ваши бьют его <strong>вдвоем одновременно</strong>! Всегда держите шахты парами/тройками.</li>
-                <li><strong>Микроконтроль Офицера:</strong> В окне клетки переставляйте самый целый отряд с полным сетом на <strong>1-е место</strong>, а раненых — ниже (подкреплением).</li>
-                <li>Не пересохраняйте приказ идущего отряда без нужды — он упадет в конец очереди!</li>
-            </ul>
-        </div>
-
-        <div class="card">
-            <h3>🔄 Бесплатный цикл лечения</h3>
-            <ul class="styled-list">
-                <li><strong>Как не тратить ZAR и Изумруды на хил:</strong> Отряд на базе получает <strong>+25% max HP бесплатно</strong> за каждую фазу, которую провел там целиком (без выходов и прыжков).</li>
-                <li>Пока Команда №1 бесплатно лечится на базе 2 фазы (+50% HP), на карте воюет ваша <strong>Команда №2 из резерва</strong>.</li>
-                <li>Если в отряде погиб 1 орк (6/7), верните отряд на базу после 3 фаз, чтобы забрать воскресшего орка и восстановить сет!</li>
-            </ul>
-        </div>
-    </div>
-
-    <!-- РАЗДЕЛ 4: ОПТИМАЛЬНЫЙ ПЛАН ПО ДНЯМ -->
-    <div class="section-title">
-        <span class="step">4</span> Пошаговый План Игры (От Старта до Переезда Шахт)
-    </div>
-
-    <div class="grid-2">
-        <div class="card">
-            <h3>Понедельник, Фаза 1 (10:00 UTC): «Блицкриг» <span class="badge badge-red">День 1</span></h3>
-            <ul class="styled-list">
-                <li><strong>Задача:</strong> До ближайшей шахты 4–5 шагов, а у отряда всего 3 обычных хода. Нужно занять шахты в Фазе 1, чтобы уже в Фазе 2 получить первую добычу.</li>
-                <li><strong>Действие в Фазе 1:</strong> Лидер покупает <strong>Доп. приказы Ур. II (+3 хода в пул)</strong> и <strong>Телепорт Ур. II</strong>. 2–3 ударных отряда берут ходы из пула клана, делают цепочку из 4–5 шагов и захватывают ближайшие Богатые/Средние шахты уже к 12:00 UTC!</li>
-                <li><strong>Действие в Фазе 2:</strong> Остальные отряды клана <strong>прыгают на уже свои шахты Телепортом за 1 ход</strong>, мгновенно выставляя защиту в 5 отрядов и экономя по 2 хода!</li>
-            </ul>
-        </div>
-
-        <div class="card">
-            <h3>Вторник — Пятница: «Тайминг Фазы 5 и 150% пулы» <span class="badge badge-gold">Дни 2–5</span></h3>
-            <ul class="styled-list">
-                <li><strong>Правило долей (стр. 24):</strong> Фазовые доли (1–5) получает тот, кто владел шахтой <em>ДО боя</em>. А <strong>Ночную долю (в 20:00 UTC)</strong> — тот, кто владеет шахтой <em>ПОСЛЕ боя Фазы 5</em>!</li>
-                <li><strong>Атакуйте в Фазе 5:</strong> Захват вражеской шахты стаком из 5 отрядов в Фазе 5 приносит вам <strong>Ночную долю + гарантированную долю Фазы 1 следующего утра</strong> (так как на начало Фазы 1 шахта уже ваша!). Это 2 доли за 1 бой.</li>
-                <li><strong>Снайпинг 150% шахт:</strong> Если шахту вчера выбили в ничью или не дошли до неё, 50% невыфармленных долей переносятся на следующий день (разгоняя пул шахты до <strong>150%</strong>).</li>
-            </ul>
-        </div>
-
-        <div class="card">
-            <h3>Пятница, Фаза 5 (18:00 UTC): «Ловля Новых Шахт» <span class="badge badge-green">Мета-мув недели</span></h3>
-            <ul class="styled-list">
-                <li><strong>Механика 6-го дня (Понедельник Недели 2, 10:00 UTC):</strong> Все 15 шахт переезжают на новые клетки, а отряды остаются стоять там, где закончили пятницу! Чей отряд оказался на клетке новой шахты — тот сразу её владелец.</li>
-                <li><strong>Где появятся новые шахты (стр. 26):</strong> Строго в <strong>4–5 шагах от баз</strong>, НЕ на старых шахтах и НЕ вплотную друг к другу.</li>
-                <li><strong>Что сделать в пятницу вечером:</strong> Оставьте на старых шахтах минимум сил для ночной доли. Все свободные отряды <strong>расставьте по 1 штуке на пустых клетках в кольце 4–5 шагов от базы</strong> — в понедельник утром новые шахты появятся прямо под вами за 0 ходов!</li>
-            </ul>
-        </div>
-
-        <div class="card">
-            <h3>Железные правила безопасности <span class="badge badge-red">Анти-ошибки</span></h3>
-            <ul class="styled-list">
-                <li><strong>Осторожно со «Встречным ходом»:</strong> Если вы идете с клетки А на Б, а враг в ту же фазу идет с Б на А — <strong>вы разминетесь без боя</strong>! Никогда не уходите с защищаемой шахты всеми отрядами навстречу врагу.</li>
-                <li><strong>Не трогайте NFT во время сезона:</strong> Продажа или перевод хотя бы 1 орка из активного отряда на расчете фазы выбросит весь отряд на базу с <strong>3 фазами отката поражения</strong>!</li>
-                <li><strong>Перед выходными (до 19:45 пятницы):</strong> В СБ и ВС фаз и лечения нет. Заведите все раненые отряды на базу до 19:45 пятницы, чтобы в 20:00 они получили +25% HP!</li>
-            </ul>
+    <!-- СПРАВОЧНИК 4: ПРАВИЛА -->
+    <div id="ref-rules" class="ref-panel">
+        <div class="grid-2">
+            <div class="card">
+                <h3>Боевая механика и Волны (стр. 18–21)</h3>
+                <ul class="styled-list">
+                    <li><strong>Встречный бой на границе:</strong> Если вы идёте с А на Б, а враг с Б на А на одном шаге — вы бьётесь <strong>на границе ДО боёв на клетках</strong>! Укрепление на границе НЕ действует.</li>
+                    <li><strong>Общий приход:</strong> Свои с одной целью в фазе ждут самого медленного и входят вместе. Для захвата пустой клетки без ожидания ставьте <strong>«Идти сразу»</strong>.</li>
+                    <li><strong>Волны 2 на 1:</strong> Отряды без пары не ждут, а вступают в бой подкреплением (2 на 1) или третьей стороной уже в 1-й волне.</li>
+                    <li><strong>Очередь на клетке:</strong> Внутри группы (стоящие / пришли ходом N) офицер переставляет порядок. Изменение приказа скидывает идущий отряд в конец его группы.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Анти-ошибки и NFT-безопасность</h3>
+                <ul class="styled-list">
+                    <li><strong>Не продавайте/не переводите NFT с карты:</strong> Пропавший орк становится дезертиром (0 HP, 3 фазы отката на самом NFT). Остальные дерутся без него, но сет падает.</li>
+                    <li><strong>Возврат после гибели:</strong> Слот и погибший орк восстанавливаются 3 боевые фазы (выходные не считаются). Вернувшаяся команда получает <strong>свежие 4 хода</strong> на остаток дня.</li>
+                    <li><strong>Лимит 5 отрядов:</strong> Лишний 6-й отряд при входе на заполненную клетку отменяется без штрафа поражения.</li>
+                    <li><strong>Отмена цепочки:</strong> Отмена приказа до блокировки снимает и весь хвост цепочки (возвращая ходы/ТП/пул). Неисполненный на расчёте приказ ничего не возвращает.</li>
+                </ul>
+            </div>
         </div>
     </div>
 
 </div>
+
+<!-- ВСПЛЫВАЮЩИЙ СОВЕТНИК ФАЗЫ -->
+<div class="modal-backdrop" id="advisor-modal">
+    <div class="modal">
+        <div class="modal-header">
+            <h2>🤖 Советник фазы · ROI-Снайпер (Кэш-модель)</h2>
+            <button class="btn btn-sm" onclick="closeAdvisor()">✕ Закрыть</button>
+        </div>
+
+        <div class="callout danger" style="margin-top:0; margin-bottom:14px;">
+            ⚠️ <strong>Важное предупреждение:</strong> Это математическая эмуляция и ориентир для решений, а не гарантированный исход. Итоговый бой зависит от критов (10%), промахов (5%), пассивов и скрытых ходов врага. В расчётах бустов за ZAR по умолчанию учитывается <strong>только выводимый ZAR-кэш</strong>.
+        </div>
+
+        <div class="adv-tabs">
+            <button class="adv-tab active" data-tab="phase" onclick="switchAdvTab('phase', this)">🧭 Советник на текущую фазу</button>
+            <button class="adv-tab" data-tab="rates" onclick="switchAdvTab('rates', this)">⚙️ Курсы, Клан и Карта (1 раз)</button>
+        </div>
+
+        <!-- ВКЛАДКА 1: СОВЕТНИК НА ФАЗУ -->
+        <div id="adv-phase" class="adv-section active">
+            <div class="form-grid">
+                <div class="field">
+                    <label>День сезона (1–10)</label>
+                    <input type="number" id="in-day" min="1" max="10" value="1" onchange="runAdvisor()">
+                </div>
+                <div class="field">
+                    <label>Фаза дня (1–5)</label>
+                    <select id="in-phase" onchange="runAdvisor()">
+                        <option value="1">Фаза 1 (10:00 UTC)</option>
+                        <option value="2">Фаза 2 (12:00 UTC)</option>
+                        <option value="3">Фаза 3 (14:00 UTC)</option>
+                        <option value="4">Фаза 4 (16:00 UTC)</option>
+                        <option value="5">Фаза 5 (18:00 UTC · Ночь)</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Открытий новых способн. сегодня</label>
+                    <select id="in-unlocks-today" onchange="runAdvisor()">
+                        <option value="0">0 из 2 (можно открыть 2)</option>
+                        <option value="1">1 из 2 (можно открыть 1)</option>
+                        <option value="2">2 из 2 (лимит исчерпан!)</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Своб. резервы игроков на базе?</label>
+                    <select id="in-has-reserve" onchange="runAdvisor()">
+                        <option value="yes">Да (есть свежие пачки)</option>
+                        <option value="no">Нет (все в откате / бою)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div style="font-size:0.8rem; color:var(--accent-gold); font-weight:700; margin-bottom:6px;">Текущие уровни способностей и Казна клана:</div>
+            <div class="ability-pills">
+                <div class="ab-pill"><span>Телепорт</span><select id="ab-tp" onchange="runAdvisor()"><option value="0">0</option><option value="1">I</option><option value="2">II</option><option value="3">III</option><option value="4">IV</option></select></div>
+                <div class="ab-pill"><span>Доп. приказы</span><select id="ab-ord" onchange="runAdvisor()"><option value="0">0</option><option value="1">I</option><option value="2">II</option><option value="3">III</option><option value="4">IV</option></select></div>
+                <div class="ab-pill"><span>Укрепление</span><select id="ab-fort" onchange="runAdvisor()"><option value="0">0</option><option value="1">I</option><option value="2">II</option><option value="3">III</option><option value="4">IV</option></select></div>
+                <div class="ab-pill"><span>Разведка</span><select id="ab-scout" onchange="runAdvisor()"><option value="0">0</option><option value="1">I</option><option value="2">II</option><option value="3">III</option><option value="4">IV</option></select></div>
+                <div class="ab-pill"><span>Ускор. добычи</span><select id="ab-boost" onchange="runAdvisor()"><option value="0">0</option><option value="1">I</option><option value="2">II</option><option value="3">III</option><option value="4">IV</option></select></div>
+                <div class="ab-pill"><span>Лекарь</span><select id="ab-heal" onchange="runAdvisor()"><option value="0">0</option><option value="1">I</option><option value="2">II</option><option value="3">III</option><option value="4">IV</option></select></div>
+            </div>
+
+            <div class="form-grid">
+                <div class="field"><label>Казна: Золото (млн)</label><input type="number" id="tr-gold" value="250" onchange="runAdvisor()"></div>
+                <div class="field"><label>Казна: Алмазы</label><input type="number" id="tr-diamond" value="1500" onchange="runAdvisor()"></div>
+                <div class="field"><label>Казна: Пыльца</label><input type="number" id="tr-dust" value="100" onchange="runAdvisor()"></div>
+                <div class="field"><label>Казна: Камень</label><input type="number" id="tr-stone" value="7000" onchange="runAdvisor()"></div>
+                <div class="field"><label>Казна: Изумруды (тыс)</label><input type="number" id="tr-emerald" value="130" onchange="runAdvisor()"></div>
+                <div class="field"><label>Казна: ZAR (ликвид!)</label><input type="number" id="tr-zar" value="30000" onchange="runAdvisor()"></div>
+            </div>
+
+            <div style="font-size:0.8rem; color:var(--accent-gold); font-weight:700; margin:10px 0 6px;">Целевая клетка (шахта) и минимальная эмуляция боя:</div>
+            <div class="form-grid">
+                <div class="field">
+                    <label>Ресурс шахты</label>
+                    <select id="t-res" onchange="runAdvisor()">
+                        <option value="zar">ZarToken (ZAR) — ЛИКВИД</option>
+                        <option value="shares">Shares Ziggurat (неликвид)</option>
+                        <option value="gold">Золотые монеты (неликвид)</option>
+                        <option value="emerald">Изумруды (неликвид)</option>
+                        <option value="diamond">Алмазы (неликвид)</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Уровень шахты</label>
+                    <select id="t-tier" onchange="runAdvisor()">
+                        <option value="rich">Богатая (50%)</option>
+                        <option value="med">Средняя (30%)</option>
+                        <option value="poor">Бедная (20%)</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>«За эту фазу» с экрана (если &gt;100%)</label>
+                    <input type="number" id="t-custom-share" placeholder="Авто (базовая 1/6)" onchange="runAdvisor()">
+                </div>
+                <div class="field">
+                    <label>Ситуация</label>
+                    <select id="t-sit" onchange="runAdvisor()">
+                        <option value="defend">Мы защищаем свою шахту</option>
+                        <option value="attack">Мы атакуем вражескую шахту</option>
+                        <option value="empty">Захват пустой шахты</option>
+                        <option value="border">Риск встречного боя (на границе)</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Дистанция до цели (шагов)</label>
+                    <input type="number" id="t-dist" min="0" max="10" value="4" onchange="runAdvisor()">
+                </div>
+                <div class="field">
+                    <label>Отрядов: Наши vs Враг</label>
+                    <div style="display:flex; gap:6px;">
+                        <input type="number" id="t-our-cnt" min="1" max="5" value="3" title="Наши (1-5)" onchange="runAdvisor()">
+                        <input type="number" id="t-en-cnt" min="0" max="5" value="2" title="Враг (0-5)" onchange="runAdvisor()">
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Наш №1 отряд: HP / Урон</label>
+                    <div style="display:flex; gap:6px;">
+                        <input type="number" id="t-our-hp" value="650" title="HP" onchange="runAdvisor()">
+                        <input type="number" id="t-our-atk" value="360" title="Урон/Атака" onchange="runAdvisor()">
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Враг №1: HP / Урон</label>
+                    <div style="display:flex; gap:6px;">
+                        <input type="number" id="t-en-hp" value="600" title="HP врага" onchange="runAdvisor()">
+                        <input type="number" id="t-en-atk" value="340" title="Урон врага" onchange="runAdvisor()">
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Защита клетки (Укрепление)</label>
+                    <select id="t-fort-side" onchange="runAdvisor()">
+                        <option value="none">Ни у кого нет Укрепления</option>
+                        <option value="our">Укрепление у НАС (−20% урона)</option>
+                        <option value="enemy">Укрепление у ВРАГА (−20% урона)</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Доступно на этот ход</label>
+                    <div style="display:flex; gap:10px; font-size:0.78rem; padding-top:4px; flex-wrap:wrap;">
+                        <label style="display:flex; align-items:center; gap:4px; color:#fff;"><input type="checkbox" id="t-can-tp" checked onchange="runAdvisor()"> ТП</label>
+                        <label style="display:flex; align-items:center; gap:4px; color:#fff;"><input type="checkbox" id="t-can-boost" checked onchange="runAdvisor()"> Ускор.</label>
+                        <label style="display:flex; align-items:center; gap:4px; color:#fff;"><input type="checkbox" id="t-can-fort" checked onchange="runAdvisor()"> Укрепл.</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ВЫВОД СОВЕТНИКА -->
+            <div class="result-box" id="advisor-output"></div>
+            <div style="margin-top:10px; display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+                <button class="btn btn-primary" onclick="copyOrder()">📋 Скопировать приказ для чата</button>
+                <span id="copy-status" style="font-size:0.8rem; color:#81c784;"></span>
+            </div>
+        </div>
+
+        <!-- ВКЛАДКА 2: КУРСЫ, КЛАН И КАРТА -->
+        <div id="adv-rates" class="adv-section">
+            <p style="font-size:0.83rem; color:var(--text-muted); margin-bottom:10px;">
+                Настройте один раз — всё сохраняется в браузере. Все неликвидные цены отражают текущую стоимость покупки (если приобретать их отдельно), а вывод доступен только для ZAR.
+            </p>
+            <div class="form-grid">
+                <div class="field">
+                    <label>🔒 1 Сапфир в USD (Статично)</label>
+                    <input type="text" value="$0.075" disabled>
+                </div>
+                <div class="field">
+                    <label>1 000 ZAR (в Сапфирах)</label>
+                    <input type="number" step="0.1" id="r-zar-sap" onchange="saveConfig()">
+                </div>
+                <div class="field">
+                    <label>1M Золота (в Сапфирах)</label>
+                    <input type="number" step="0.1" id="r-gold-sap" onchange="saveConfig()">
+                </div>
+                <div class="field">
+                    <label>1 000 Изумрудов (в Сапфирах)</label>
+                    <input type="number" step="0.1" id="r-em-sap" onchange="saveConfig()">
+                </div>
+                <div class="field">
+                    <label>10 Алмазов (в Сапфирах)</label>
+                    <input type="number" step="0.1" id="r-dia-sap" onchange="saveConfig()">
+                </div>
+                <div class="field">
+                    <label>1 Share Ziggurat (в ZAR)</label>
+                    <input type="number" step="1" id="r-share-zar" onchange="saveConfig()">
+                </div>
+                <div class="field">
+                    <label>1 Пятиуг. камень (в ZAR)</label>
+                    <input type="number" step="0.1" id="r-stone-zar" onchange="saveConfig()">
+                </div>
+                <div class="field">
+                    <label>1 Волш. пыльца (в ZAR)</label>
+                    <input type="number" step="1" id="r-dust-zar" onchange="saveConfig()">
+                </div>
+                <div class="field">
+                    <label>1 Сияющий гем (в ZAR)</label>
+                    <input type="number" step="0.5" id="r-gem-zar" onchange="saveConfig()">
+                </div>
+                <div class="field">
+                    <label>Эсс. Обычная (в ZAR)</label>
+                    <input type="number" step="10" id="r-ess-c" onchange="saveConfig()">
+                </div>
+                <div class="field">
+                    <label>Эсс. Эпическая (в ZAR)</label>
+                    <input type="number" step="50" id="r-ess-e" onchange="saveConfig()">
+                </div>
+                <div class="field">
+                    <label>Эсс. Легендарная (в ZAR)</label>
+                    <input type="number" step="100" id="r-ess-l" onchange="saveConfig()">
+                </div>
+                <div class="field">
+                    <label>Эсс. Мифическая (в ZAR)</label>
+                    <input type="number" step="500" id="r-ess-m" onchange="saveConfig()">
+                </div>
+                <div class="field">
+                    <label>1 GRAM (рыночный курс в ZAR)</label>
+                    <input type="number" step="10" id="r-gram-zar" onchange="saveConfig()">
+                </div>
+            </div>
+
+            <div style="font-size:0.8rem; color:var(--accent-gold); font-weight:700; margin:10px 0 6px;">Параметры Клана, Карты и Политика бустов:</div>
+            <div class="form-grid">
+                <div class="field"><label>Игроков в клане</label><input type="number" id="c-players" onchange="saveConfig()"></div>
+                <div class="field"><label>Всего команд (вкл. резервы)</label><input type="number" id="c-teams" onchange="saveConfig()"></div>
+                <div class="field"><label>Шагов до ближней шахты</label><input type="number" id="c-dist-near" onchange="saveConfig()"></div>
+                <div class="field"><label>Шагов до богатой шахты</label><input type="number" id="c-dist-rich" onchange="saveConfig()"></div>
+                <div class="field">
+                    <label>Тратить живой ZAR на Shares Ziggurat?</label>
+                    <select id="c-allow-shares-zar" onchange="saveConfig()">
+                        <option value="no">Нет (бусты за ZAR только на ZAR!)</option>
+                        <option value="yes">Да (считаем Shares как инвест-цель)</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="btn btn-sm" onclick="resetConfig()">↺ Сбросить курсы по умолчанию</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const SAPPHIRE_USD = 0.075;
+
+    const DEFAULT_CFG = {
+        zarInSap: 25,
+        gold1MInSap: 3,
+        em1KInSap: 2,
+        dia10InSap: 2,
+        shareZar: 330,
+        stoneZar: 3,
+        dustZar: 300,
+        gemZar: 15,
+        essC: 550,
+        essE: 2000,
+        essL: 6500,
+        essM: 29000,
+        gramZar: 2500,
+        players: 20,
+        teams: 35,
+        distNear: 3,
+        distRich: 5,
+        allowSharesZar: 'no'
+    };
+
+    let cfg = loadConfig();
+
+    function loadConfig() {
+        try {
+            const raw = localStorage.getItem('orda_sniper_cfg_v2');
+            return raw ? { ...DEFAULT_CFG, ...JSON.parse(raw) } : { ...DEFAULT_CFG };
+        } catch (e) {
+            return { ...DEFAULT_CFG };
+        }
+    }
+
+    function saveConfig() {
+        cfg.zarInSap = parseFloat(document.getElementById('r-zar-sap').value) || 25;
+        cfg.gold1MInSap = parseFloat(document.getElementById('r-gold-sap').value) || 3;
+        cfg.em1KInSap = parseFloat(document.getElementById('r-em-sap').value) || 2;
+        cfg.dia10InSap = parseFloat(document.getElementById('r-dia-sap').value) || 2;
+        cfg.shareZar = parseFloat(document.getElementById('r-share-zar').value) || 330;
+        cfg.stoneZar = parseFloat(document.getElementById('r-stone-zar').value) || 3;
+        cfg.dustZar = parseFloat(document.getElementById('r-dust-zar').value) || 300;
+        cfg.gemZar = parseFloat(document.getElementById('r-gem-zar').value) || 15;
+        cfg.essC = parseFloat(document.getElementById('r-ess-c').value) || 550;
+        cfg.essE = parseFloat(document.getElementById('r-ess-e').value) || 2000;
+        cfg.essL = parseFloat(document.getElementById('r-ess-l').value) || 6500;
+        cfg.essM = parseFloat(document.getElementById('r-ess-m').value) || 29000;
+        cfg.gramZar = parseFloat(document.getElementById('r-gram-zar').value) || 2500;
+        cfg.players = parseInt(document.getElementById('c-players').value) || 20;
+        cfg.teams = parseInt(document.getElementById('c-teams').value) || 35;
+        cfg.distNear = parseInt(document.getElementById('c-dist-near').value) || 3;
+        cfg.distRich = parseInt(document.getElementById('c-dist-rich').value) || 5;
+        cfg.allowSharesZar = document.getElementById('c-allow-shares-zar').value || 'no';
+        localStorage.setItem('orda_sniper_cfg_v2', JSON.stringify(cfg));
+        renderAllDynamic();
+        runAdvisor();
+    }
+
+    function resetConfig() {
+        cfg = { ...DEFAULT_CFG };
+        localStorage.setItem('orda_sniper_cfg_v2', JSON.stringify(cfg));
+        syncConfigInputs();
+        renderAllDynamic();
+        runAdvisor();
+    }
+
+    function syncConfigInputs() {
+        document.getElementById('r-zar-sap').value = cfg.zarInSap;
+        document.getElementById('r-gold-sap').value = cfg.gold1MInSap;
+        document.getElementById('r-em-sap').value = cfg.em1KInSap;
+        document.getElementById('r-dia-sap').value = cfg.dia10InSap;
+        document.getElementById('r-share-zar').value = cfg.shareZar;
+        document.getElementById('r-stone-zar').value = cfg.stoneZar;
+        document.getElementById('r-dust-zar').value = cfg.dustZar;
+        document.getElementById('r-gem-zar').value = cfg.gemZar;
+        document.getElementById('r-ess-c').value = cfg.essC;
+        document.getElementById('r-ess-e').value = cfg.essE;
+        document.getElementById('r-ess-l').value = cfg.essL;
+        document.getElementById('r-ess-m').value = cfg.essM;
+        document.getElementById('r-gram-zar').value = cfg.gramZar;
+        document.getElementById('c-players').value = cfg.players;
+        document.getElementById('c-teams').value = cfg.teams;
+        document.getElementById('c-dist-near').value = cfg.distNear;
+        document.getElementById('c-dist-rich').value = cfg.distRich;
+        document.getElementById('c-allow-shares-zar').value = cfg.allowSharesZar;
+    }
+
+    function getRates() {
+        const zarPerSap = 1000 / cfg.zarInSap;
+        const usdPerZar = SAPPHIRE_USD / zarPerSap;
+        const gold1M_zar = cfg.gold1MInSap * zarPerSap;
+        const em1K_zar = cfg.em1KInSap * zarPerSap;
+        const dia1_zar = (cfg.dia10InSap * zarPerSap) / 10;
+        return {
+            zarPerSap, usdPerZar, gold1M_zar, em1K_zar, dia1_zar,
+            share_zar: cfg.shareZar,
+            stone_zar: cfg.stoneZar,
+            dust_zar: cfg.dustZar,
+            gem_zar: cfg.gemZar,
+            essC: cfg.essC, essE: cfg.essE, essL: cfg.essL, essM: cfg.essM,
+            gram_zar: cfg.gramZar
+        };
+    }
+
+    function fmtZar(v) { return Math.round(v).toLocaleString('ru-RU') + ' ZAR'; }
+    function fmtUsd(zar) { return '$' + (zar * getRates().usdPerZar).toFixed(2); }
+
+    const MINES_BASE = {
+        zar:     { name: 'ZarToken (ZAR)',  ico: 'ico-zar',    liquid: true,  pool: '3 000 000',  rich: 150000, med: 90000, poor: 60000, unitMult: () => 1 },
+        shares:  { name: 'Shares Ziggurat', ico: 'ico-shares', liquid: false, pool: '70 000',     rich: 3500, med: 2100, poor: 1400, unitMult: r => r.share_zar },
+        gold:    { name: 'Золотые монеты',  ico: 'ico-gold',   liquid: false, pool: '10B',        rich: 500, med: 300, poor: 200, suffix: 'M', unitMult: r => r.gold1M_zar },
+        diamond: { name: 'Алмазы',          ico: 'ico-diamond',liquid: false, pool: '50 000',     rich: 2500, med: 1500, poor: 1000, unitMult: r => r.dia1_zar },
+        emerald: { name: 'Изумруды',        ico: 'ico-emerald',liquid: false, pool: '5 000 000',  rich: 250, med: 150, poor: 100, suffix: 'K', unitMult: r => r.em1K_zar }
+    };
+
+    const ABILITY_COSTS = [
+        { key: 'tp', name: 'Телепорт', note: 'Маст-хэв День 1 (I–II): 0 ZAR! Экономит ходы и крутит резервы',
+          lv: [
+            { goldM: 35, dust: 35 },
+            { goldM: 60, dust: 65 },
+            { goldM: 90, dust: 45, gem: 400 },
+            { goldM: 130, dust: 95, gem: 400, essM: 1 }
+          ]
+        },
+        { key: 'ord', name: 'Доп. приказы', note: 'День 1–2 (I–II): 0 ZAR! Прорыв на дальние шахты ZAR',
+          lv: [
+            { goldM: 60, dia: 400 },
+            { goldM: 80, dia: 600 },
+            { goldM: 100, dia: 800, dust: 65 },
+            { goldM: 120, dia: 1000, dust: 95, essL: 5 }
+          ]
+        },
+        { key: 'fort', name: 'Укрепление', note: 'День 1–2 (I–II): 0 ZAR! −20% урона в 1-м бою на своей клетке',
+          lv: [
+            { goldM: 40, stone: 2400 },
+            { goldM: 70, stone: 4300 },
+            { goldM: 110, stone: 5200, essC: 7 },
+            { goldM: 150, stone: 5500, essE: 13 }
+          ]
+        },
+        { key: 'scout', name: 'Разведка', note: 'День 2 (Хватит Ур. I): 0 ZAR! Ур. IV жрёт 10K живых ZAR — не качать',
+          lv: [
+            { goldM: 55, dia: 600 },
+            { goldM: 60, dia: 1400 },
+            { goldM: 65, dia: 1450, gem: 800 },
+            { goldM: 130, dia: 1500, gem: 800, zar: 10000 }
+          ]
+        },
+        { key: 'boost', name: 'Ускорение добычи', note: 'АЛХИМИЯ (I–II за 0 ZAR!): меняет Золото+Изумруды на живой ZAR (+$11.72/клик)!',
+          lv: [
+            { goldM: 60, emK: 50 },
+            { goldM: 90, emK: 80 },
+            { goldM: 120, emK: 110, stone: 3300 },
+            { goldM: 150, emK: 140, stone: 3300, gem: 1600 }
+          ]
+        },
+        { key: 'heal', name: 'Лекарь', note: 'НЕ КАЧАТЬ: до 85% (база лечит до 100%), а III–IV сжигают живой ZAR!', skip: true,
+          lv: [
+            { goldM: 55, emK: 50 },
+            { goldM: 110, emK: 80 },
+            { goldM: 160, emK: 110, zar: 15000 },
+            { goldM: 200, emK: 140, zar: 25000, essL: 7 }
+          ]
+        }
+    ];
+
+    function calcUpgradeZar(c, r) {
+        return (c.goldM || 0) * r.gold1M_zar +
+               (c.dia || 0) * r.dia1_zar +
+               (c.emK || 0) * r.em1K_zar +
+               (c.dust || 0) * r.dust_zar +
+               (c.stone || 0) * r.stone_zar +
+               (c.gem || 0) * r.gem_zar +
+               (c.zar || 0) +
+               (c.essC || 0) * r.essC +
+               (c.essE || 0) * r.essE +
+               (c.essL || 0) * r.essL +
+               (c.essM || 0) * r.essM;
+    }
+
+    function renderAllDynamic() {
+        const r = getRates();
+        document.getElementById('top-zar-rate').textContent = `1000 ZAR = ${fmtUsd(1000)}`;
+
+        const mapDyn = {
+            'zar-rich-day': fmtUsd(MINES_BASE.zar.rich),
+            'zar-med-day': fmtUsd(MINES_BASE.zar.med),
+            'zar-poor-day': fmtUsd(MINES_BASE.zar.poor),
+            'zar-rich-boost': fmtUsd((MINES_BASE.zar.rich / 6) * 0.25),
+            'usd-5k': fmtUsd(5000),
+            'zar-rich-2sh': fmtUsd(MINES_BASE.zar.rich / 3),
+            'zar-med-2sh': fmtUsd(MINES_BASE.zar.med / 3),
+            'zar-poor-2sh': fmtUsd(MINES_BASE.zar.poor / 3)
+        };
+        document.querySelectorAll('[data-dyn]').forEach(el => {
+            const k = el.getAttribute('data-dyn');
+            if (mapDyn[k]) el.textContent = mapDyn[k];
+        });
+
+        // Mines table
+        const mBody = document.getElementById('mines-roi-body');
+        mBody.innerHTML = '';
+        const boost1Cost = calcUpgradeZar(ABILITY_COSTS[4].lv[0], r);
+
+        Object.entries(MINES_BASE).forEach(([key, m]) => {
+            const mult = m.unitMult(r);
+            const richDay = m.rich * mult, medDay = m.med * mult, poorDay = m.poor * mult;
+            const richSh = richDay / 6, medSh = medDay / 6, poorSh = poorDay / 6;
+            const sf = m.suffix || '';
+
+            const valClass = m.liquid ? 'usd' : 'nom';
+            const statusBadge = m.liquid
+                ? '<span class="badge badge-green">💵 ЛИКВИД (Вывод $)</span>'
+                : '<span class="badge badge-gray">📦 Неликвид</span>';
+
+            let roiText = '';
+            if (m.liquid) {
+                const boostCash = richSh * 0.25;
+                roiText = `Ускор. I (0 ZAR): <strong>+${fmtZar(boostCash)}</strong> (<span class="usd">+${fmtUsd(boostCash)}</span>)/клик<br>Лечение 5K ZAR: <span class="badge badge-green">Окупается ×5–×10</span>`;
+            } else if (key === 'shares') {
+                roiText = `Бусты за ZAR: <span class="badge badge-gold">Не выводится</span> (только если клан копит акции)<br>Ускор. I: беречь заряды для шахты ZAR!`;
+            } else {
+                roiText = `Бусты за ZAR/GRAM: <span class="badge badge-red">ЗАПРЕЩЕНО (Слив кэша)</span><br>Фармим ровно на постройки Ядра клана.`;
+            }
+
+            mBody.innerHTML += `
+                <tr class="${m.liquid ? 'liquid-row' : (key === 'shares' ? 'priority-row' : '')}">
+                    <td><span class="res-chip"><svg><use href="#${m.ico}"/></svg> ${m.name}</span><br>${statusBadge}</td>
+                    <td><strong>${m.rich.toLocaleString('ru-RU')}${sf}</strong><br><span class="${valClass}">${fmtUsd(richDay)}</span> / д<br><small>Доля: ${fmtUsd(richSh)}</small></td>
+                    <td><strong>${m.med.toLocaleString('ru-RU')}${sf}</strong><br><span class="${valClass}">${fmtUsd(medDay)}</span> / д<br><small>Доля: ${fmtUsd(medSh)}</small></td>
+                    <td><strong>${m.poor.toLocaleString('ru-RU')}${sf}</strong><br><span class="${valClass}">${fmtUsd(poorDay)}</span> / д<br><small>Доля: ${fmtUsd(poorSh)}</small></td>
+                    <td>${roiText}</td>
+                </tr>
+            `;
+        });
+
+        // Abilities table
+        const aBody = document.getElementById('abilities-roi-body');
+        aBody.innerHTML = '';
+        ABILITY_COSTS.forEach(ab => {
+            const cells = ab.lv.map(lv => {
+                const z = calcUpgradeZar(lv, r);
+                const liqZar = lv.zar || 0;
+                const liqTag = liqZar > 0
+                    ? `<br><span class="badge badge-red">Жрёт ${fmtZar(liqZar)} кэша!</span>`
+                    : `<br><span style="color:#81c784; font-size:0.72rem;">0 ZAR кэша</span>`;
+                return `<td><strong>${fmtZar(z)}</strong> <small>(номинал)</small><br><span class="nom">${fmtUsd(z)}</span>${liqTag}</td>`;
+            }).join('');
+            aBody.innerHTML += `
+                <tr class="${ab.skip ? 'skip-row' : 'priority-row'}">
+                    <td><strong>${ab.name}</strong></td>
+                    ${cells}
+                    <td>${ab.note}</td>
+                </tr>
+            `;
+        });
+    }
+
+    // LIVE UTC CLOCK
+    function updateUtcClock() {
+        const now = new Date();
+        const day = now.getUTCDay();
+        const h = now.getUTCHours(), m = now.getUTCMinutes(), s = now.getUTCSeconds();
+        const totalMin = h * 60 + m;
+        const pill = document.getElementById('utc-phase-label');
+        const info = document.getElementById('utc-deadlines');
+        const pad = n => String(n).padStart(2, '0');
+        const timeStr = `${pad(h)}:${pad(m)}:${pad(s)} UTC`;
+
+        if (day === 0 || day === 6) {
+            pill.className = 'utc-pill warn';
+            pill.textContent = `Выходные · ${timeStr}`;
+            info.textContent = 'Фаз и лечения на базе нет до ПН 10:00 UTC.';
+            return;
+        }
+        if (totalMin < 600 || totalMin >= 1200) {
+            pill.className = 'utc-pill';
+            pill.textContent = `Перерыв · ${timeStr}`;
+            info.textContent = totalMin < 600
+                ? `Старт Фазы 1 в 10:00 UTC (через ${Math.floor((600 - totalMin)/60)}ч ${(600 - totalMin)%60}м)`
+                : 'Боевой день завершён. Ночная доля выдана. До завтра 10:00 UTC.';
+            return;
+        }
+        const sinceStart = totalMin - 600;
+        const phase = Math.floor(sinceStart / 120) + 1;
+        const minInPhase = sinceStart % 120;
+        if (minInPhase < 105) {
+            const leftLock = 105 - minInPhase, leftShop = 100 - minInPhase;
+            pill.className = leftLock <= 15 ? 'utc-pill warn' : 'utc-pill ok';
+            pill.textContent = `Фаза ${phase}/5 · ${timeStr}`;
+            info.innerHTML = (leftShop > 0
+                ? `Магазин (100 мин): <strong>${leftShop}м</strong> · `
+                : `<strong style="color:#ff6b6b">Магазин закрыт</strong> · `) +
+                `Блокировка (105 мин): <strong>${leftLock}м</strong>`;
+        } else {
+            pill.className = 'utc-pill warn';
+            pill.textContent = `Фаза ${phase}/5 · РАСЧЁТ`;
+            info.innerHTML = `Приказы закрыты. Итоги через <strong>${120 - minInPhase}м</strong>.`;
+        }
+    }
+
+    function switchMode(id, btn) {
+        document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.mode-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('mode-' + id).classList.add('active');
+    }
+
+    function switchRef(id, btn) {
+        document.querySelectorAll('.ref-tab').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.ref-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('ref-' + id).classList.add('active');
+    }
+
+    function resetChecklist() {
+        document.querySelectorAll('#phase-checklist input').forEach(cb => {
+            cb.checked = false;
+            cb.parentElement.classList.remove('done');
+        });
+    }
+
+    function openAdvisor(tab) {
+        document.getElementById('advisor-modal').classList.add('open');
+        const btn = document.querySelector(`.adv-tab[data-tab="${tab}"]`);
+        if (btn) switchAdvTab(tab, btn);
+        runAdvisor();
+    }
+    function closeAdvisor() { document.getElementById('advisor-modal').classList.remove('open'); }
+    function switchAdvTab(tab, btn) {
+        document.querySelectorAll('.adv-tab').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.adv-section').forEach(s => s.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('adv-' + tab).classList.add('active');
+    }
+
+    let lastChatOrder = '';
+
+    function runAdvisor() {
+        const r = getRates();
+        const day = Math.min(10, Math.max(1, parseInt(document.getElementById('in-day').value) || 1));
+        const phase = parseInt(document.getElementById('in-phase').value) || 1;
+        const unlocksUsed = parseInt(document.getElementById('in-unlocks-today').value) || 0;
+        const hasReserve = document.getElementById('in-has-reserve').value === 'yes';
+
+        const lv = {
+            tp: parseInt(document.getElementById('ab-tp').value),
+            ord: parseInt(document.getElementById('ab-ord').value),
+            fort: parseInt(document.getElementById('ab-fort').value),
+            scout: parseInt(document.getElementById('ab-scout').value),
+            boost: parseInt(document.getElementById('ab-boost').value),
+            heal: parseInt(document.getElementById('ab-heal').value)
+        };
+
+        const tr = {
+            goldM: parseFloat(document.getElementById('tr-gold').value) || 0,
+            dia: parseFloat(document.getElementById('tr-diamond').value) || 0,
+            dust: parseFloat(document.getElementById('tr-dust').value) || 0,
+            stone: parseFloat(document.getElementById('tr-stone').value) || 0,
+            emK: parseFloat(document.getElementById('tr-emerald').value) || 0,
+            zar: parseFloat(document.getElementById('tr-zar').value) || 0
+        };
+
+        const tRes = document.getElementById('t-res').value;
+        const tTier = document.getElementById('t-tier').value;
+        const customShare = parseFloat(document.getElementById('t-custom-share').value) || 0;
+        const tSit = document.getElementById('t-sit').value;
+        const tDist = parseInt(document.getElementById('t-dist').value) || 0;
+        const ourCnt = parseInt(document.getElementById('t-our-cnt').value) || 1;
+        const enCnt = parseInt(document.getElementById('t-en-cnt').value) || 0;
+        const ourHp = parseFloat(document.getElementById('t-our-hp').value) || 1;
+        const ourAtk = parseFloat(document.getElementById('t-our-atk').value) || 1;
+        const enHp = parseFloat(document.getElementById('t-en-hp').value) || 1;
+        const enAtk = parseFloat(document.getElementById('t-en-atk').value) || 1;
+        const fortSide = document.getElementById('t-fort-side').value;
+
+        const canBoost = document.getElementById('t-can-boost').checked && lv.boost > 0;
+        const canFort = document.getElementById('t-can-fort').checked && lv.fort > 0;
+
+        // 1. TREASURY UPGRADES (0 ZAR core first!)
+        const canOpenNew = unlocksUsed < 2;
+        const canAfford = (c) =>
+            tr.goldM >= (c.goldM || 0) && tr.dia >= (c.dia || 0) &&
+            tr.dust >= (c.dust || 0) && tr.stone >= (c.stone || 0) &&
+            tr.emK >= (c.emK || 0) && tr.zar >= (c.zar || 0);
+
+        const buildPlan = [];
+        const checkUpgrade = (key, title, targetLv) => {
+            const cur = lv[key];
+            if (cur >= targetLv) return;
+            const nextLv = cur + 1;
+            const abObj = ABILITY_COSTS.find(a => a.key === key);
+            const cost = abObj.lv[nextLv - 1];
+            if ((cost.zar || 0) > 0) return; // avoid burning liquid ZAR on upgrades!
+            if (cur === 0 && !canOpenNew) {
+                buildPlan.push(`🔒 <strong>${title} I</strong> ждёт завтра (лимит 2 открытий в сутки).`);
+                return;
+            }
+            if (canAfford(cost)) {
+                buildPlan.push(`✅ <strong>Открыть/Апнуть ${title} Ур. ${nextLv}</strong> (0 ликв. ZAR, номинал ${fmtZar(calcUpgradeZar(cost, r))}).`);
+            } else {
+                buildPlan.push(`⏳ На <strong>${title} Ур. ${nextLv}</strong> не хватает неликвида в казне.`);
+            }
+        };
+
+        if (tDist > 4 && lv.ord === 0) checkUpgrade('ord', 'Доп. приказы', 1);
+        if (lv.tp < 2) checkUpgrade('tp', 'Телепорт', 2);
+        if (lv.fort < 2) checkUpgrade('fort', 'Укрепление', 2);
+        if (lv.ord < 2) checkUpgrade('ord', 'Доп. приказы', 2);
+        if (lv.scout < 1 && day >= 2) checkUpgrade('scout', 'Разведка', 1);
+        if (lv.boost < 1 && day >= 2) checkUpgrade('boost', 'Ускорение добычи', 1);
+        if (lv.boost < 2 && day >= 3 && tRes === 'zar') checkUpgrade('boost', 'Ускорение добычи', 2);
+        if (buildPlan.length === 0) buildPlan.push('✅ Все базовые способности (за 0 ZAR) уже открыты.');
+
+        // 2. LIQUID CASH vs NOMINAL SHARE
+        const mInfo = MINES_BASE[tRes];
+        const baseShareUnits = customShare > 0 ? customShare : (mInfo[tTier] / 6);
+        const oneShareNominalZar = baseShareUnits * mInfo.unitMult(r);
+        const oneShareLiquidZar = mInfo.liquid ? oneShareNominalZar : 0;
+
+        const sharesAtStake = (phase === 5 && day < 10) ? 2 : 1;
+        const sharesExplain = phase === 5
+            ? (day === 10 ? '1 Ночная доля (День 10 — финал)' : '2 доли (Ночная 20:00 + Фаза 1 утра)')
+            : '1 доля (удержание на след. фазу)';
+
+        const stakeNominalZar = oneShareNominalZar * sharesAtStake;
+        const stakeLiquidZar = oneShareLiquidZar * sharesAtStake;
+
+        // 3. COMBAT EMULATION
+        let combatVerdict = '';
+        let winProb = 0.7;
+        if (tSit === 'empty' || enCnt === 0) {
+            combatVerdict = 'Свободный захват без боя.';
+            winProb = 1.0;
+        } else {
+            const ourEffAtk = ourAtk * (tSit !== 'border' && fortSide === 'enemy' ? 0.8 : 1);
+            const enEffAtk = enAtk * (tSit !== 'border' && fortSide === 'our' ? 0.8 : 1);
+            const ourPower = (ourHp * ourEffAtk) * Math.pow(ourCnt, 1.15);
+            const enPower = (enHp * enEffAtk) * Math.pow(enCnt, 1.15);
+            const ratio = ourPower / Math.max(1, enPower);
+            winProb = Math.min(0.95, Math.max(0.05, ratio / (1 + ratio)));
+            const borderWarn = tSit === 'border' ? ' ⚠️ <strong>На границе Укрепление НЕ работает!</strong>' : '';
+            if (ratio >= 1.35) combatVerdict = `🟢 <strong>Преимущество (~${Math.round(winProb*100)}%):</strong> стек ${ourCnt} vs ${enCnt}.${borderWarn}`;
+            else if (ratio >= 0.9) combatVerdict = `🟡 <strong>Равный бой (~${Math.round(winProb*100)}%):</strong> решат крит ×2 и Укрепление.${borderWarn}`;
+            else combatVerdict = `🔴 <strong>Риск слива (~${Math.round(winProb*100)}%):</strong> враг сильнее (${ourCnt} vs ${enCnt}).${borderWarn}`;
+        }
+
+        // 4. TACTICAL ADVICE
+        const tactics = [];
+        if (tDist > 4) tactics.push(`🚶 Дистанция ${tDist} шагов: 4 своих + <strong>${tDist - 4} из пула Доп. приказов</strong> (или ТП).`);
+        else if (tDist > 0) tactics.push(`🚶 Дистанция ${tDist} шагов: хватает обычных 4 ходов.`);
+
+        if (tSit === 'empty' && ourCnt > 1) tactics.push('⚡ На пустую клетку: 1 отряд жмёт <strong>«Идти сразу»</strong>, остальные — общим приходом.');
+        else if (tSit === 'attack' && ourCnt > 1) tactics.push('🌊 Атака стеком <strong>БЕЗ «Идти сразу»</strong> — заходим вместе.');
+
+        if (tSit === 'defend' && canFort && fortSide !== 'our' && enCnt > 0) tactics.push('🛡️ Нажмите <strong>Укрепление (−20% урона)</strong> до 105-й мин!');
+        if (winProb < 0.45 && tSit === 'attack' && hasReserve) tactics.push('🔄 Отступите: лучше дождаться подкреплений или смениться на базе.');
+        if (day === 5 && phase === 5) tactics.push('🗺️ <strong>Пятница Ф5:</strong> свободные отряды рассыпьте у центра (НЕ на старые шахты) под переезд Дня 6! Раненых на базу до 19:45.');
+
+        // 5. CASH ROI FOR BOOSTERS & PRODUCTION BOOST
+        const boostAdvice = [];
+        if (canBoost) {
+            if (mInfo.liquid) {
+                const cashAdd = oneShareLiquidZar * 0.25;
+                boostAdvice.push(`⚡ <strong>Ускорение (×1,25):</strong> БРАТЬ! Превратит неликвид в живой кэш <strong>+${fmtZar(cashAdd)}</strong> (<span class="usd">+${fmtUsd(cashAdd)}</span>).`);
+            } else {
+                boostAdvice.push(`⚡ <strong>Ускорение (×1,25):</strong> <strong>НЕ ТРАТЬТЕ НА НЕЛИКВИД!</strong> Оставьте дневной заряд для шахты ZAR.`);
+            }
+        }
+
+        const allowSharesBoost = (tRes === 'shares' && cfg.allowSharesZar === 'yes');
+        const effectiveCashAtStake = allowSharesBoost ? stakeNominalZar : stakeLiquidZar;
+
+        const healCostZar = 5000, healGramZar = 2 * r.gram_zar;
+        const minHealCost = Math.min(healCostZar, healGramZar);
+        const bestHealMethod = healGramZar < healCostZar ? `2 GRAM (${fmtZar(healGramZar)})` : `5 000 ZAR (${fmtUsd(5000)})`;
+
+        const cdCostZar = 7000, cdGramZar = 3 * r.gram_zar;
+        const minCdCost = Math.min(cdCostZar, cdGramZar);
+
+        if (enCnt === 0) {
+            boostAdvice.push('💚 <strong>Платные бусты:</strong> 0 трат (боя нет).');
+        } else if (!mInfo.liquid && !allowSharesBoost) {
+            boostAdvice.push(`🚫 <strong>Экстренное лечение и Откат:</strong> <strong>СТРОГО НЕ ПОКУПАТЬ!</strong> Шахта даёт невыводимый ресурс — тратить живой ZAR/GRAM убыточно.`);
+        } else if (hasReserve && phase < 5) {
+            boostAdvice.push(`💚 <strong>Экстренное лечение:</strong> Пропуск — выводите бесплатный резерв с базы.`);
+        } else if (effectiveCashAtStake > minHealCost * 1.8 && winProb >= 0.35 && winProb <= 0.88) {
+            boostAdvice.push(`💚 <strong>Экстренное лечение (+25% HP):</strong> ОКУПАЕТСЯ КЭШЕМ! Цена ${bestHealMethod} против ${fmtZar(effectiveCashAtStake)} (<span class="usd">${fmtUsd(effectiveCashAtStake)}</span>).`);
+        } else if (effectiveCashAtStake <= minHealCost) {
+            boostAdvice.push(`🚫 <strong>Экстренное лечение:</strong> Невыгодно (цена ${fmtUsd(minHealCost)} слишком высока для этой доли).`);
+        } else {
+            boostAdvice.push(`💚 <strong>Экстренное лечение:</strong> Брать (${bestHealMethod}) только если без +25% HP точно теряем точку.`);
+        }
+
+        if (!hasReserve && (mInfo.liquid || allowSharesBoost) && effectiveCashAtStake > minCdCost * 3) {
+            boostAdvice.push(`⏱️ <strong>Сокращение отката:</strong> допустимо (выгода ${fmtUsd(effectiveCashAtStake)} vs ${fmtUsd(minCdCost)}), если все резервы выбиты.`);
+        } else {
+            boostAdvice.push(`⏱️ <strong>Сокращение отката (7K ZAR / 3 GRAM):</strong> Не брать (меняем на резервы).`);
+        }
+
+        const out = document.getElementById('advisor-output');
+        const cashHeader = mInfo.liquid
+            ? `На кону ЖИВОЙ КЭШ: <strong class="usd">${fmtZar(stakeLiquidZar)} (${fmtUsd(stakeLiquidZar)})</strong>`
+            : `На кону <span class="badge badge-gray">НЕЛИКВИД</span> (номинал покупки: <span class="nom">${fmtZar(stakeNominalZar)} / ${fmtUsd(stakeNominalZar)}</span>, вывод: <strong>$0.00</strong>)`;
+
+        out.innerHTML = `
+            <h4>Вердикт · День ${day}, Фаза ${phase} (${mInfo.name} · ${tTier === 'rich' ? 'Богатая' : tTier === 'med' ? 'Средняя' : 'Бедная'})</h4>
+            <div style="font-size:0.84rem; margin-bottom:8px;">${cashHeader} — ${sharesExplain}</div>
+            <div class="verdict-grid">
+                <div class="verdict-card"><strong>1. Казна (без траты ZAR):</strong><br><br>${buildPlan.join('<br>')}</div>
+                <div class="verdict-card"><strong>2. Бой и Тактика:</strong><br><br>${combatVerdict}<br><br>${tactics.join('<br>')}</div>
+                <div class="verdict-card"><strong>3. Бусты (Кэш-фильтр):</strong><br><br>${boostAdvice.join('<br><br>')}</div>
+            </div>
+        `;
+
+        const tierRu = tTier === 'rich' ? 'Богатая' : tTier === 'med' ? 'Средняя' : 'Бедная';
+        lastChatOrder = `📌 ПРИКАЗ · День ${day}, Фаза ${phase}\n` +
+            `🎯 Цель: ${tierRu} ${mInfo.name} (${mInfo.liquid ? `КЭШ ${fmtUsd(stakeLiquidZar)}` : `Неликвид`})\n` +
+            `⚔️ Силы: ${ourCnt} наших vs ${enCnt} враг | ${tSit === 'empty' ? 'Захват (Идти сразу 1-м отрядом)' : tSit === 'attack' ? 'Атака (Общий приход)' : tSit === 'defend' ? 'Оборона' : 'Встречный бой!'}\n` +
+            `🛡️ Бафы: ${canFort && tSit === 'defend' ? 'Укрепление НАЖАТЬ; ' : ''}${canBoost && mInfo.liquid ? 'Ускорение НАЖАТЬ; ' : ''}Топ-HP и +2400 сет на 1-е место.\n` +
+            `⏰ Бусты: до 100-й мин | Лок: 105-я мин.`;
+    }
+
+    function copyOrder() {
+        if (!lastChatOrder) return;
+        navigator.clipboard.writeText(lastChatOrder).then(() => {
+            const st = document.getElementById('copy-status');
+            st.textContent = '✓ Скопировано!';
+            setTimeout(() => st.textContent = '', 2500);
+        });
+    }
+
+    syncConfigInputs();
+    renderAllDynamic();
+    updateUtcClock();
+    setInterval(updateUtcClock, 1000);
+</script>
 
 </body>
 </html>
